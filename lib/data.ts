@@ -51,6 +51,8 @@ export type Experience = {
   period: string
   location: string
   points: string[]
+  /** Shorter bullets for the resume preview and PDF; falls back to `points`. */
+  resumePoints?: string[]
   tags: string[]
 }
 
@@ -61,8 +63,8 @@ export const experiences: Experience[] = [
     period: 'Jul 2026 – Present',
     location: 'Remote',
     points: [
-      'Evaluated 200+ AI model outputs at 25 to 30 hours weekly, scoring against rubrics and flagging unsupported claims.',
-      'Verified model-generated code for correctness and fact-checked outputs against reliable sources, raising output accuracy across programming and subject areas.',
+      'Evaluate AI model outputs 25 to 30 hours a week, scoring them against rubrics and flagging unsupported claims (200+ outputs reviewed to date).',
+      'Verify model-generated code for correctness and fact-check outputs against reliable sources across programming and subject areas.',
     ],
     tags: ['Model evaluation', 'Code review', 'Fact checking', 'Prompt writing'],
   },
@@ -72,9 +74,9 @@ export const experiences: Experience[] = [
     period: 'Aug 2026 – Present',
     location: 'Atlanta, GA',
     points: [
-      'Helped 50 to 100 students every week with resume reviews, interview advice, and career center services at Georgia State.',
-      "Scheduled 10 to 15 student appointments every day across the center's resume, interview, and career services.",
-      'Reached 50+ students at the weeklong Resume Days event through printed pamphlets and presentations, onboarding students onto VMock automated feedback.',
+      'Help 50 to 100 students each week with resume reviews, interview advice, and career center services at Georgia State.',
+      "Schedule 10 to 15 student appointments a day across the center's resume, interview, and career services.",
+      'Reached 50+ students at the weeklong Resume Days event through pamphlets and presentations, and helped them get started with VMock automated feedback.',
     ],
     tags: ['VMock', 'Appointment scheduling', 'Event logistics'],
   },
@@ -89,6 +91,11 @@ export const experiences: Experience[] = [
       'Shipped 108 automated tests covering statistics, the data contract, and end-to-end rendering, with computation isolated in a service layer so a mock-to-live API switch changes one function.',
       'Built a GitHub knowledge base with Claude Code from 15+ documents, including a 60-page architecture specification, with a 100+ term glossary, and explained the baseline logic to nontechnical stakeholders.',
     ],
+    resumePoints: [
+      'Built the baseline statistics layer and demo dashboard for an AI health digital twin proof of concept (graph-based RAG over a Neo4j knowledge graph) for an early-stage wearable team.',
+      "Flagged anomalies on a three-tier z-score scale from each user's own baseline, and cut false-positive trend alerts by requiring slopes to clear a two-standard-error threshold.",
+      'Shipped 108 automated tests across statistics, the data contract, and rendering, and explained the baseline logic to nontechnical stakeholders.',
+    ],
     tags: ['Python', 'pandas', 'NumPy', 'Streamlit', 'Altair', 'Claude Code'],
   },
   {
@@ -102,6 +109,11 @@ export const experiences: Experience[] = [
       'Cut out-of-stock occurrences by 25% by scanning shelf stock with handheld technology and ordering to demand and expiry.',
       'Reconciled cash, product, and system records within the same shift, held register and inventory variance within 0.5%, and resolved $1,000+ in cumulative discrepancies across $1M in monthly store volume.',
     ],
+    resumePoints: [
+      'Ranked in the top 5% of associates by weekly revenue across 500+ daily customer interactions, outperforming the peer average by 40% during peak promotions.',
+      'Cut out-of-stock occurrences by 25% by scanning shelf stock and ordering to demand and expiry, and built displays that contributed to a 10% year-over-year revenue increase.',
+      'Reconciled cash, product, and system records within the same shift, holding variance within 0.5% across $1M in monthly volume and resolving $1,000+ in discrepancies.',
+    ],
     tags: ['Inventory Optimization', 'Variance Analysis', 'Transaction Reconciliation'],
   },
   {
@@ -112,6 +124,10 @@ export const experiences: Experience[] = [
     points: [
       'Coordinated professional networking panels and tech workshops that connected CIS majors with industry recruiters.',
       'Managed attendee registration and feedback data, graphing turnout and analyzing post-event feedback to align session topics with student career interests, and presented the findings to program leadership.',
+    ],
+    resumePoints: [
+      'Coordinated networking panels and tech workshops that connected CIS majors with industry recruiters.',
+      'Analyzed registration and post-event feedback to inform session topics, and presented the findings to program leadership.',
     ],
     tags: ['Leadership', 'Event Analytics', 'Networking'],
   },
@@ -125,9 +141,68 @@ export const experiences: Experience[] = [
       'Built and populated tables with CREATE and INSERT, and passed the qualification assessment at 80% or higher (certificate issued July 12, 2025).',
       'Extended the training through independent study of multi-table joins, aggregates, and CAST, then applied them to the RFM and MaternalGrid pipelines.',
     ],
+    resumePoints: [
+      'Analyzed date-based trends in Snowflake with DATEDIFF, DATEADD, and calculated fields, and corrected data-type mismatches that had returned silently wrong results.',
+      'Built and populated tables with CREATE and INSERT, and passed the SQL qualification assessment at 80% or higher.',
+    ],
     tags: ['SQL', 'Snowflake', 'DDL / DML'],
   },
 ]
+
+/**
+ * Content used only by the resume (the in-page preview and the printed PDF).
+ * Kept short so the resume stays within two pages; the site sections above
+ * and below carry the full detail.
+ */
+export const resume = {
+  title: 'Data Analytics',
+  summary:
+    'Computer Information Systems student (Digital Innovation and Analytics) at Georgia State University seeking a Summer 2027 data analytics internship. Skilled in cleaning and modeling data with SQL, Python, and Snowflake, and in building dashboards in Power BI, Tableau, and Streamlit. Segmented customers from 1M+ transaction records with RFM analysis, finding the top 20% drove 77.2% of revenue, and recommended actions for each segment. Microsoft PL-300 certified and 1st place winner of the Microsoft x NSBE AI Agent-A-Thon.',
+  projects: [
+    {
+      title: 'RFM Customer Segmentation Dashboard',
+      meta: 'Snowflake, SQL, Python, Streamlit, Claude API',
+      line: 'Cleaned 1,067,371 raw transactions into 5,878 customers and scored them with RFM, finding 2,530 Champions and Loyal Customers behind 84.7% of revenue and 683 Can\'t Lose Them and At Risk customers behind $1.66M in past spend; reconciled segments to all $17.4M in revenue and checked Claude API answers against Databricks Genie.',
+    },
+    {
+      title: 'Spotify Listening Dashboard',
+      meta: 'Tableau, Python, pandas',
+      line: 'Built a two-page Tableau Public dashboard from 87,748 personal Spotify streams, validated in Python (0 duplicates, 0 nulls, 9 of 9 export files combined), showing a 47% overall skip rate that drops to about 26% between midnight and 5 AM.',
+    },
+    {
+      title: 'MaternalGrid (Best Use of ElevenLabs, HackHers 2026)',
+      meta: 'PostGIS, Python, Streamlit',
+      line: "As data and backend lead, built a PostGIS travel matrix of 10,812 county-to-facility pairs that answers hospital closure simulations in about 48 ms, flagging 74 of Georgia's 159 counties as more than 30 minutes from labor and delivery care using modeled travel times.",
+    },
+    {
+      title: 'Microsoft AI Hackathon, Agent-A-Thon (1st Place, Mar 2026)',
+      meta: 'Microsoft Copilot Studio',
+      line: 'Won 1st place against collegiate and industry teams in a 60-minute live build with a convention app that scores resumes line by line (1 to 100) and pushes event schedules to attendee calendars through an Outlook connector.',
+    },
+  ],
+  skills: [
+    {
+      name: 'Data & Analytics',
+      items:
+        'SQL, Python (pandas, NumPy), Snowflake, Databricks, PostgreSQL / PostGIS, Excel, Power BI (DAX, star schema), Tableau, Streamlit',
+    },
+    {
+      name: 'Methods',
+      items:
+        'RFM segmentation, descriptive statistics, data validation and reconciliation, gap analysis, financial metrics (ROI, margins)',
+    },
+    {
+      name: 'AI & Tools',
+      items:
+        'Claude API, OpenAI API, Graph RAG, Neo4j, Microsoft Copilot Studio, Microsoft Azure, Git / GitHub, pytest',
+    },
+    {
+      name: 'Certifications',
+      items:
+        'Microsoft Power BI Data Analyst Associate (PL-300), Microsoft Azure Fundamentals (AZ-900), SQL Query Writing Boot Camp, eXcelerate (July 2025)',
+    },
+  ],
+}
 
 export type Project = {
   title: string
