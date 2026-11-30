@@ -51,7 +51,7 @@ export type Experience = {
   period: string
   location: string
   points: string[]
-  /** Shorter bullets for the printable resume; falls back to `points`. */
+  /** Shorter bullets for the resume preview and PDF; falls back to `points`. */
   resumePoints?: string[]
   tags: string[]
 }
@@ -76,7 +76,7 @@ export const experiences: Experience[] = [
     points: [
       'Help 50 to 100 students each week with resume reviews, interview advice, and career center services at Georgia State.',
       "Schedule 10 to 15 student appointments a day across the center's resume, interview, and career services.",
-      'Promote VMock automated resume feedback through pamphlets and presentations, reaching 50+ students at the weeklong Resume Days event.',
+      'Reached 50+ students at the weeklong Resume Days event through pamphlets and presentations, and helped them get started with VMock automated feedback.',
     ],
     tags: ['VMock', 'Appointment scheduling', 'Event logistics'],
   },
@@ -112,7 +112,7 @@ export const experiences: Experience[] = [
     resumePoints: [
       'Ranked in the top 5% of associates by weekly revenue across 500+ daily customer interactions, outperforming the peer average by 40% during peak promotions.',
       'Cut out-of-stock occurrences by 25% by scanning shelf stock and ordering to demand and expiry, and built displays that contributed to a 10% year-over-year revenue increase.',
-      'Reconciled cash, product, and system records each shift, holding variance within 0.5% across $1M in monthly volume and resolving $1,000+ in discrepancies.',
+      'Reconciled cash, product, and system records within the same shift, holding variance within 0.5% across $1M in monthly volume and resolving $1,000+ in discrepancies.',
     ],
     tags: ['Inventory Optimization', 'Variance Analysis', 'Transaction Reconciliation'],
   },
@@ -127,7 +127,7 @@ export const experiences: Experience[] = [
     ],
     resumePoints: [
       'Coordinated networking panels and tech workshops that connected CIS majors with industry recruiters.',
-      'Analyzed registration and post-event feedback data and presented findings that aligned session topics with student career interests.',
+      'Analyzed registration and post-event feedback to inform session topics, and presented the findings to program leadership.',
     ],
     tags: ['Leadership', 'Event Analytics', 'Networking'],
   },
@@ -150,19 +150,19 @@ export const experiences: Experience[] = [
 ]
 
 /**
- * Content for the printable resume only (the Resume preview and Download PDF).
+ * Content used only by the resume (the in-page preview and the printed PDF).
  * Kept short so the resume stays within two pages; the site sections above
  * and below carry the full detail.
  */
 export const resume = {
   title: 'Data Analytics',
   summary:
-    'Computer Information Systems student (Digital Innovation and Analytics) at Georgia State University seeking a Summer 2027 data analytics internship. Skilled in cleaning and modeling data with SQL, Python, and Snowflake, and in building Power BI, Tableau, and Streamlit dashboards that turn 1M+ row datasets into business decisions, including an RFM segmentation showing the top 20% of customers drove 77.2% of revenue. Microsoft PL-300 certified and 1st place winner of the Microsoft x NSBE AI Agent-A-Thon.',
+    'Computer Information Systems student (Digital Innovation and Analytics) at Georgia State University seeking a Summer 2027 data analytics internship. Skilled in cleaning and modeling data with SQL, Python, and Snowflake, and in building dashboards in Power BI, Tableau, and Streamlit. Segmented customers from 1M+ transaction records with RFM analysis, finding the top 20% drove 77.2% of revenue, and recommended actions for each segment. Microsoft PL-300 certified and 1st place winner of the Microsoft x NSBE AI Agent-A-Thon.',
   projects: [
     {
       title: 'RFM Customer Segmentation Dashboard',
       meta: 'Snowflake, SQL, Python, Streamlit, Claude API',
-      line: 'Cleaned 1,067,371 raw transactions into 5,878 customers and scored them with RFM, finding 2,530 Champions and Loyal Customers behind 84.7% of revenue and 683 at-risk customers behind $1.66M in past spend; reconciled segments to all $17.4M in revenue and checked Claude API answers against Databricks Genie.',
+      line: 'Cleaned 1,067,371 raw transactions into 5,878 customers and scored them with RFM, finding 2,530 Champions and Loyal Customers behind 84.7% of revenue and 683 Can\'t Lose Them and At Risk customers behind $1.66M in past spend; reconciled segments to all $17.4M in revenue and checked Claude API answers against Databricks Genie.',
     },
     {
       title: 'Spotify Listening Dashboard',
@@ -172,7 +172,7 @@ export const resume = {
     {
       title: 'MaternalGrid (Best Use of ElevenLabs, HackHers 2026)',
       meta: 'PostGIS, Python, Streamlit',
-      line: "As data and backend lead, built a PostGIS travel matrix of 10,812 county-to-facility pairs that answers hospital closure simulations in about 48 ms, flagging 74 of Georgia's 159 counties beyond 30 minutes of labor and delivery care.",
+      line: "As data and backend lead, built a PostGIS travel matrix of 10,812 county-to-facility pairs that answers hospital closure simulations in about 48 ms, flagging 74 of Georgia's 159 counties as more than 30 minutes from labor and delivery care using modeled travel times.",
     },
     {
       title: 'Microsoft AI Hackathon, Agent-A-Thon (1st Place, Mar 2026)',

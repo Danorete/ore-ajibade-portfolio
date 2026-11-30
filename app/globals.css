@@ -195,8 +195,9 @@
   body {
     background: #fff !important;
   }
-  /* Drop the whole site from layout so only the resume prints. */
-  body > *:not(#resume-print) {
+  /* Drop the whole site from layout so only the resume prints. Scoped with
+     :has() so the page still prints normally if the resume never mounted. */
+  body:has(> #resume-print) > *:not(#resume-print) {
     display: none !important;
   }
   #resume-print {

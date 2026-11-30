@@ -87,6 +87,7 @@ export function Resume() {
         <button
           type="button"
           onClick={() => window.print()}
+          disabled={!mounted}
           className="inline-flex min-h-11 items-center border border-foreground px-6 text-sm font-medium transition-colors hover:bg-foreground hover:text-background"
         >
           Download PDF
@@ -129,6 +130,7 @@ export function Resume() {
                 <button
                   type="button"
                   onClick={() => window.print()}
+                  disabled={!mounted}
                   className="inline-flex min-h-11 items-center border border-foreground px-4 text-sm font-medium transition-colors hover:bg-foreground hover:text-background"
                 >
                   Print / Save PDF
