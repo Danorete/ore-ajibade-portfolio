@@ -187,21 +187,20 @@
 }
 
 @media print {
+  @page {
+    size: letter;
+    margin: 0.5in;
+  }
+  html,
   body {
     background: #fff !important;
   }
-  body * {
-    visibility: hidden;
-  }
-  #resume-print,
-  #resume-print * {
-    visibility: visible;
+  /* Drop the whole site from layout so only the resume prints. */
+  body > *:not(#resume-print) {
+    display: none !important;
   }
   #resume-print {
     display: block !important;
-    position: absolute;
-    inset: 0;
-    padding: 1.5rem;
     color: #000;
   }
   #resume-print * {
