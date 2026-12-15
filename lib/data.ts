@@ -147,7 +147,8 @@ export type Project = {
   detailHref?: string
   thumbnail?: string
   thumbnailAlt?: string
-  video?: { mp4: string; poster: string; caption: string }
+  /** portrait: true for a tall phone recording (9:16). */
+  video?: { mp4: string; poster: string; caption: string; portrait?: boolean }
   youtube?: { id: string; title: string; poster: string }
   /** What I personally did, when a team or tools did part of the work. */
   role?: string
@@ -195,6 +196,13 @@ export const projects: Project[] = [
       { metric: '64%', label: 'Fewer Onboarding Words' },
       { metric: '7 days', label: 'Proposed Follow Up Window' },
     ],
+    video: {
+      mp4: '/projects/link/demo.mp4',
+      poster: '/projects/link/demo-poster.jpg',
+      caption:
+        'A 30 second walkthrough of the practice demo with fictional contacts: save who you met, pick a date, see who is due, then copy a draft and send it yourself.',
+      portrait: true,
+    },
     thumbnail: '/projects/link/home.jpg',
     thumbnailAlt:
       'Link practice demo Home screen with a reminder to thank a fictional contact and a two week follow up calendar',

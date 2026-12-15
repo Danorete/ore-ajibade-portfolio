@@ -161,6 +161,7 @@ function Media({
         gif={null}
         poster={p.video.poster}
         caption={p.video.caption}
+        portrait={p.video.portrait}
       />
     )
   }
