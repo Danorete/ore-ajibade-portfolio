@@ -141,12 +141,18 @@ export type Project = {
   highlights: { metric: string; label: string }[]
   award?: string
   liveUrl?: string
+  /** Replaces the default "Live demo" link text. */
+  liveLabel?: string
   repoUrl?: string
   detailHref?: string
   thumbnail?: string
   thumbnailAlt?: string
   video?: { mp4: string; poster: string; caption: string }
   youtube?: { id: string; title: string; poster: string }
+  /** What I personally did, when a team or tools did part of the work. */
+  role?: string
+  /** How an outcome will be measured, for work not yet measured. */
+  measure?: string
   /** What was built, in one line. */
   architecture?: string
   /** How it was checked, including stated limits. */
@@ -161,7 +167,7 @@ export const projects: Project[] = [
   {
     title: 'Link: A Networking Companion for Students',
     blurb:
-      'I founded Link to help students follow through after meeting a recruiter, alumnus or mentor: who to reach out to, what to say, and keeping the promises made after a career fair. It grew from a personal tool into a public practice demo, an invite only web app for testers, and a career services pilot prototype. Link never sends messages for you and never touches LinkedIn, and the student decides what is saved.',
+      'I founded Link to help students follow through after meeting a recruiter, alumnus or mentor. It helps them choose who to contact, suggests what to say, and reminds them of the promises they made after a career fair. Link is a working prototype, not yet a business: a public practice demo with fictional data, a private version testers sign in to by invitation, and a proposed pilot for a university career center. No pilot has been approved and there are no customers yet. Link never sends messages for you and never touches LinkedIn, and the student decides what is saved.',
     tags: [
       'Python',
       'FastAPI',
@@ -174,15 +180,20 @@ export const projects: Project[] = [
       'Railway',
     ],
     liveUrl: 'https://link-demo-v2-production.up.railway.app/',
+    liveLabel: 'Live demo (fictional data, no sign in)',
     repoNote: 'Private repository, available on request',
+    role:
+      'I set the product direction, made and logged 67 product decisions, and directed AI coding agents (Claude Code and Codex) that wrote the code and tests, then reviewed the results.',
     architecture:
-      'A FastAPI and SQLite app with a plain JavaScript front end. The invite only version signs testers in with Google and gives each account its own database. Calendar access is read only and Gmail is headers only. AI is optional, sits behind a $16 monthly hard stop, and never sees private notes when drafting a message.',
+      'A FastAPI and SQLite app with a plain JavaScript front end. Testers sign in with Google by invitation, and each account gets its own database. Calendar access is read only, and the Gmail connection reads only names, addresses and dates, never a subject line or message. AI is optional, stops at a $16 monthly budget, and never sees private notes when drafting a message.',
     validated:
-      '816 automated tests pass in GitHub Actions on Linux and macOS, alongside a browser sign in check and dependency and workflow security audits. Hosted checks with real Google accounts covered invite refusal, account isolation, deletion and a restart. The pilot metric, the share of students who self report a follow up within 7 days, is proposed and not yet measured.',
+      '816 automated tests pass in GitHub Actions on Linux and macOS, along with a browser sign in check and security audits of dependencies and workflows. Checks on the hosted app with real Google accounts confirmed that uninvited accounts are refused, one account cannot see another\'s data, deleting an account works, and saved data survives a restart.',
+    measure:
+      'The proposed pilot is one career event. Each student makes one follow up plan, and the outcome is the share who report a follow up within 7 days. Counselors see counts only, never a student\'s notes. Reminders have to work first, or the pilot would measure memory instead of Link. Nothing has been measured yet.',
     highlights: [
       { metric: '816', label: 'Automated Tests' },
-      { metric: '67', label: 'Product Decisions Logged' },
-      { metric: '64%', label: 'Less Onboarding Text' },
+      { metric: '64%', label: 'Fewer Onboarding Words' },
+      { metric: '7 days', label: 'Proposed Follow Up Window' },
     ],
     thumbnail: '/projects/link/home.jpg',
     thumbnailAlt:

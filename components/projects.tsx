@@ -95,8 +95,14 @@ function CaseSummary({
             </dl>
           )}
 
-          {(p.architecture || p.validated) && (
+          {(p.role || p.architecture || p.validated || p.measure) && (
             <dl className="mt-5 space-y-3 border-t border-border pt-4 text-sm leading-relaxed">
+              {p.role && (
+                <div>
+                  <dt className="eyebrow mb-1">My role</dt>
+                  <dd>{p.role}</dd>
+                </div>
+              )}
               {p.architecture && (
                 <div>
                   <dt className="eyebrow mb-1">Architecture</dt>
@@ -107,6 +113,12 @@ function CaseSummary({
                 <div>
                   <dt className="eyebrow mb-1">Validated</dt>
                   <dd>{p.validated}</dd>
+                </div>
+              )}
+              {p.measure && (
+                <div>
+                  <dt className="eyebrow mb-1">How it will be measured</dt>
+                  <dd>{p.measure}</dd>
                 </div>
               )}
             </dl>
@@ -190,7 +202,7 @@ function ProjectLinks({ project: p }: { project: Project }) {
       {p.liveUrl && (
         <li>
           <a href={p.liveUrl} {...external} className={linkClass}>
-            Live demo
+            {p.liveLabel ?? 'Live demo'}
             <ArrowUpRight aria-hidden className="size-3.5" />
           </a>
         </li>
