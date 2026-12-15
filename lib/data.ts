@@ -230,21 +230,21 @@ export const projects: Project[] = [
   {
     title: 'AI-Powered RFM Customer Segmentation Dashboard',
     blurb:
-      'Segmented 5,878 customers from 1M+ Online Retail II transactions with RFM scoring, with a memo to protect the 2,530 Champions and Loyal Customers behind 84.7% of revenue and win back the 683 Can\'t Lose Them and At Risk customers behind $1.66M in past spend. A Streamlit dashboard serves the segment table, and a Claude API summary drafts plain-language actions per segment.',
-    tags: ['Snowflake', 'SQL', 'Python', 'Power BI', 'Streamlit', 'Claude API'],
+      'Segmented 5,878 customers from 1,067,371 Online Retail II retail records into 10 RFM groups, with a memo to protect the 2,530 Champions and Loyal Customers behind 84.7% of revenue and win back the 683 Can\'t Lose Them and At Risk customers behind £1.66M in past spend. A Streamlit dashboard serves the segment table, and a Claude API summary drafts plain language actions per segment.',
+    tags: ['Python', 'pandas', 'Snowflake', 'Power BI', 'Databricks Genie', 'Streamlit', 'Claude API'],
     liveUrl: 'https://ore-rfm-dashboard.streamlit.app/',
     repoUrl: 'https://github.com/Danorete/AI-RFM-Dashboard',
     thumbnail: '/projects/rfm-dashboard/card.jpg',
     thumbnailAlt:
       'Customer Segment AI Insights dashboard with an RFM segment table and a bar chart of customers per segment',
     architecture:
-      'A Snowflake and Python ETL cleans 1,067,371 raw records into 5,878 customers with a drop log, and a scoring script writes one results file. The Streamlit app only reads it, so scoring stays independently testable, and the Claude summary sees segment counts only.',
+      'A pandas pipeline cleans 1,067,371 raw retail records (invoice line items) to 779,425 records and 5,878 customers, and a scoring script writes one results file. The Streamlit app only reads that file, so scoring stays independently testable, and the Claude summary sees segment counts only. The project also used Snowflake, Power BI refresh and Databricks Genie.',
     validated:
-      'Claude API answers were checked against Databricks Genie before any figure was published, and segments sum to all 5,878 customers and $17,374,804.27 in revenue. The win-back offers still need a 60-day holdout test before any lift is claimed.',
+      'Segments sum to all 5,878 customers and £17,374,804.27 in revenue. The win back offers still need a 60 day holdout test before any lift is claimed.',
     highlights: [
       { metric: '5,878', label: 'Customers Segmented' },
       { metric: '77.2%', label: 'Revenue from Top 20%' },
-      { metric: '1M+', label: 'Transaction Records' },
+      { metric: '1.07M', label: 'Retail Records Cleaned' },
     ],
   },
   {
