@@ -10,6 +10,8 @@ type DemoClipProps = {
   width?: number
   height?: number
   priority?: boolean
+  /** A tall 9:16 recording, shown phone sized instead of filling a 16:9 frame. */
+  portrait?: boolean
 }
 
 export function DemoClip({
@@ -20,6 +22,7 @@ export function DemoClip({
   width = 1280,
   height = 720,
   priority = false,
+  portrait = false,
 }: DemoClipProps) {
   const videoRef = useRef<HTMLVideoElement>(null)
   const [showControls, setShowControls] = useState(false)
@@ -56,13 +59,23 @@ export function DemoClip({
 
   return (
     <figure className="flex flex-col gap-3">
-      <div className="overflow-hidden border border-border bg-card">
+      <div
+        className={
+          portrait
+            ? 'mx-auto w-full max-w-[280px] overflow-hidden border border-border bg-card'
+            : 'overflow-hidden border border-border bg-card'
+        }
+      >
         {mp4 ? (
           <video
             ref={videoRef}
-            className="aspect-video h-auto w-full bg-black object-contain"
-            width={width}
-            height={height}
+            className={
+              portrait
+                ? 'aspect-[9/16] h-auto w-full bg-black object-contain'
+                : 'aspect-video h-auto w-full bg-black object-contain'
+            }
+            width={portrait ? 720 : width}
+            height={portrait ? 1280 : height}
             muted
             loop
             playsInline
