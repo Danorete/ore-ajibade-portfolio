@@ -154,6 +154,36 @@ export type Project = {
 
 export const projects: Project[] = [
   {
+    title: 'Link: A Networking Companion for Students',
+    blurb:
+      'I founded Link to help students follow through after meeting a recruiter, alumnus or mentor: who to reach out to, what to say, and keeping the promises made after a career fair. It grew from a personal tool into a public practice demo, an invite only web app for testers, and a career services pilot prototype. Link never sends messages for you and never touches LinkedIn, and the student decides what is saved.',
+    tags: [
+      'Python',
+      'FastAPI',
+      'SQLite',
+      'JavaScript',
+      'Claude API',
+      'Google OAuth',
+      'Playwright',
+      'GitHub Actions',
+      'Railway',
+    ],
+    liveUrl: 'https://link-demo-v2-production.up.railway.app/',
+    repoNote: 'Private repository, available on request',
+    architecture:
+      'A FastAPI and SQLite app with a plain JavaScript front end. The invite only version signs testers in with Google and gives each account its own database. Calendar access is read only and Gmail is headers only. AI is optional, sits behind a $16 monthly hard stop, and never sees private notes when drafting a message.',
+    validated:
+      '816 automated tests pass in GitHub Actions on Linux and macOS, alongside a browser sign in check and dependency and workflow security audits. Hosted checks with real Google accounts covered invite refusal, account isolation, deletion and a restart. The pilot metric, the share of students who self report a follow up within 7 days, is proposed and not yet measured.',
+    highlights: [
+      { metric: '816', label: 'Automated Tests' },
+      { metric: '67', label: 'Product Decisions Logged' },
+      { metric: '64%', label: 'Less Onboarding Text' },
+    ],
+    thumbnail: '/projects/link/home.jpg',
+    thumbnailAlt:
+      'Link practice demo Home screen with a reminder to thank a fictional contact and a two week follow up calendar',
+  },
+  {
     title: 'The Piedmont Ledger',
     award: 'Honorable Mention',
     blurb:
