@@ -29,6 +29,11 @@ export const heroFacts = [
     detail: 'Expected May 2027',
   },
   {
+    label: 'Founder',
+    value: 'Link, a networking companion for students',
+    detail: 'Nov 2026 to Present · Live demo · 816 automated tests',
+  },
+  {
     label: 'Now',
     value: 'AI Trainer, Handshake AI · Student Ambassador, GSU Career Services',
     detail: 'Handshake Jul 2026 – Present · Career Services Aug 2026 – Present',
