@@ -128,7 +128,7 @@ export const experiences: Experience[] = [
     points: [
       'Analyzed date-based trends in Snowflake with DATEDIFF, DATEADD, and calculated fields, and corrected data-type mismatches that had returned silently wrong results.',
       'Built and populated tables with CREATE and INSERT, and passed the qualification assessment at 80% or higher (certificate issued July 12, 2025).',
-      'Extended the training through independent study of multi-table joins, aggregates, and CAST, then applied them to the RFM and MaternalGrid pipelines.',
+      'Extended the training through independent study of multi table joins, aggregates and CAST, then applied them to the MaternalGrid PostgreSQL migration and verification queries.',
     ],
     tags: ['SQL', 'Snowflake', 'DDL / DML'],
   },
@@ -169,14 +169,14 @@ export const projects: Project[] = [
     title: 'AI-Powered RFM Customer Segmentation Dashboard',
     blurb:
       'Segmented 5,878 customers from 1,067,371 Online Retail II retail records into 10 RFM groups, with a memo to protect the 2,530 Champions and Loyal Customers behind 84.7% of revenue and win back the 683 Can\'t Lose Them and At Risk customers behind £1.66M in past spend. A Streamlit dashboard serves the segment table, and a Claude API summary drafts plain language actions per segment.',
-    tags: ['Python', 'pandas', 'Snowflake', 'Power BI', 'Databricks Genie', 'Streamlit', 'Claude API'],
+    tags: ['Python', 'pandas', 'Streamlit', 'Claude API'],
     liveUrl: 'https://ore-rfm-dashboard.streamlit.app/',
     repoUrl: 'https://github.com/Danorete/AI-RFM-Dashboard',
     thumbnail: '/projects/rfm-dashboard/card.jpg',
     thumbnailAlt:
       'Customer Segment AI Insights dashboard with an RFM segment table and a bar chart of customers per segment',
     architecture:
-      'A pandas pipeline cleans 1,067,371 raw retail records (invoice line items) to 779,425 records and 5,878 customers, and a scoring script writes one results file. The Streamlit app only reads that file, so scoring stays independently testable, and the Claude summary sees segment counts only. The project also used Snowflake, Power BI refresh and Databricks Genie.',
+      'A pandas pipeline cleans 1,067,371 raw retail records (invoice line items) to 779,425 records and 5,878 customers, and a scoring script writes one results file. The Streamlit app only reads that file, so scoring stays independently testable, and the Claude summary sees segment counts only.',
     validated:
       'Segments sum to all 5,878 customers and £17,374,804.27 in revenue. The win back offers still need a 60 day holdout test before any lift is claimed.',
     highlights: [
