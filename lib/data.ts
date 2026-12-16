@@ -8,7 +8,7 @@ export const profile = {
   github: 'https://github.com/danorete',
   linkedin: 'https://www.linkedin.com/in/ore-ajibade',
   status:
-    'Seeking Summer 2027 analytics internships and Fall 2026 / 2027 AI & data engineering roles',
+    'Seeking Summer 2027 analytics internships and Fall 2027 AI & data engineering roles',
   headline: 'Bridging Data Analytics, Graph RAG & Intelligent AI Systems',
   subtitle:
     'B.B.A. in Computer Information Systems (Digital Innovation and Analytics) at Georgia State University · Former AI Intern @ BalanX Bio · 1st Place Microsoft AI Hackathon Winner.',
@@ -166,6 +166,53 @@ export type Project = {
 
 export const projects: Project[] = [
   {
+    title: 'AI-Powered RFM Customer Segmentation Dashboard',
+    blurb:
+      'Segmented 5,878 customers from 1,067,371 Online Retail II retail records into 10 RFM groups, with a memo to protect the 2,530 Champions and Loyal Customers behind 84.7% of revenue and win back the 683 Can\'t Lose Them and At Risk customers behind £1.66M in past spend. A Streamlit dashboard serves the segment table, and a Claude API summary drafts plain language actions per segment.',
+    tags: ['Python', 'pandas', 'Snowflake', 'Power BI', 'Databricks Genie', 'Streamlit', 'Claude API'],
+    liveUrl: 'https://ore-rfm-dashboard.streamlit.app/',
+    repoUrl: 'https://github.com/Danorete/AI-RFM-Dashboard',
+    thumbnail: '/projects/rfm-dashboard/card.jpg',
+    thumbnailAlt:
+      'Customer Segment AI Insights dashboard with an RFM segment table and a bar chart of customers per segment',
+    architecture:
+      'A pandas pipeline cleans 1,067,371 raw retail records (invoice line items) to 779,425 records and 5,878 customers, and a scoring script writes one results file. The Streamlit app only reads that file, so scoring stays independently testable, and the Claude summary sees segment counts only. The project also used Snowflake, Power BI refresh and Databricks Genie.',
+    validated:
+      'Segments sum to all 5,878 customers and £17,374,804.27 in revenue. The win back offers still need a 60 day holdout test before any lift is claimed.',
+    highlights: [
+      { metric: '5,878', label: 'Customers Segmented' },
+      { metric: '77.2%', label: 'Revenue from Top 20%' },
+      { metric: '1.07M', label: 'Retail Records Cleaned' },
+    ],
+  },
+  {
+    title: 'What My Skips Say About How I Listen',
+    blurb:
+      'A Tableau Public dashboard built from a year of my own Spotify history (Nov 2025 to Nov 2026), cleaned and validated in Python. I skip 47% of streams overall, but only about 26% between midnight and 5 AM versus about 54% from 10 AM to 6 PM.',
+    tags: ['Tableau', 'Python', 'pandas', 'Data Validation', 'Data Storytelling'],
+    liveUrl:
+      'https://public.tableau.com/views/Book1_17941744917780/Dashboard1?:language=en-US&:display_count=n',
+    repoUrl: 'https://github.com/Danorete/spotify-listening-bi',
+    architecture:
+      'A Python pipeline turns the raw Spotify export into aggregated tables, which feed a two-page Tableau Public dashboard.',
+    validated:
+      '0 duplicates, 0 nulls, and 9 of 9 export files combined. The 32-day December gap is flagged, not filled, and UTC is converted to Eastern.',
+    highlights: [
+      { metric: '87,748', label: 'Streams Analyzed' },
+      { metric: '2,071', label: 'Hours Listened' },
+      { metric: '47%', label: 'Streams Skipped' },
+    ],
+    thumbnail: '/projects/spotify-listening-bi/overview.png',
+    thumbnailAlt:
+      'Overview page of the Spotify listening dashboard showing the 47% skip rate, daytime versus overnight comparison, skip rate by hour and monthly listening hours',
+    video: {
+      mp4: '/projects/spotify-listening-bi/skips-demo.mp4',
+      poster: '/projects/spotify-listening-bi/skips-demo-poster.jpg',
+      caption:
+        'A 28-second walkthrough: I skip almost half of what I play, and it depends on the time of day.',
+    },
+  },
+  {
     title: 'Link: A Networking Companion for Students',
     blurb:
       'I founded Link to help students follow through after meeting a recruiter, alumnus or mentor. It helps them choose who to contact, suggests what to say, and reminds them of the promises they made after a career fair. Link is a working prototype, not yet a business: a public practice demo with fictional data, a private version testers sign in to by invitation, and a proposed pilot for a university career center. No pilot has been approved and there are no customers yet. Link never sends messages for you and never touches LinkedIn, and the student decides what is saved.',
@@ -182,6 +229,7 @@ export const projects: Project[] = [
     ],
     liveUrl: 'https://link-demo-v2-production.up.railway.app/',
     liveLabel: 'Live demo (fictional data, no sign in)',
+    detailHref: '/projects/link',
     repoNote: 'Private repository, available on request',
     role:
       'I set the product direction, made and logged 67 product decisions, and directed AI coding agents (Claude Code and Codex) that wrote the code and tests, then reviewed the results.',
@@ -245,53 +293,6 @@ export const projects: Project[] = [
     thumbnail: '/projects/agent-a-thon/winners-group.jpg',
     thumbnailAlt:
       'Group photo from the Microsoft x NSBE Agent-A-Thon, with attendees holding prize tote bags on stage',
-  },
-  {
-    title: 'AI-Powered RFM Customer Segmentation Dashboard',
-    blurb:
-      'Segmented 5,878 customers from 1,067,371 Online Retail II retail records into 10 RFM groups, with a memo to protect the 2,530 Champions and Loyal Customers behind 84.7% of revenue and win back the 683 Can\'t Lose Them and At Risk customers behind £1.66M in past spend. A Streamlit dashboard serves the segment table, and a Claude API summary drafts plain language actions per segment.',
-    tags: ['Python', 'pandas', 'Snowflake', 'Power BI', 'Databricks Genie', 'Streamlit', 'Claude API'],
-    liveUrl: 'https://ore-rfm-dashboard.streamlit.app/',
-    repoUrl: 'https://github.com/Danorete/AI-RFM-Dashboard',
-    thumbnail: '/projects/rfm-dashboard/card.jpg',
-    thumbnailAlt:
-      'Customer Segment AI Insights dashboard with an RFM segment table and a bar chart of customers per segment',
-    architecture:
-      'A pandas pipeline cleans 1,067,371 raw retail records (invoice line items) to 779,425 records and 5,878 customers, and a scoring script writes one results file. The Streamlit app only reads that file, so scoring stays independently testable, and the Claude summary sees segment counts only. The project also used Snowflake, Power BI refresh and Databricks Genie.',
-    validated:
-      'Segments sum to all 5,878 customers and £17,374,804.27 in revenue. The win back offers still need a 60 day holdout test before any lift is claimed.',
-    highlights: [
-      { metric: '5,878', label: 'Customers Segmented' },
-      { metric: '77.2%', label: 'Revenue from Top 20%' },
-      { metric: '1.07M', label: 'Retail Records Cleaned' },
-    ],
-  },
-  {
-    title: 'What My Skips Say About How I Listen',
-    blurb:
-      'A Tableau Public dashboard built from a year of my own Spotify history (Nov 2025 to Nov 2026), cleaned and validated in Python. I skip 47% of streams overall, but only about 26% between midnight and 5 AM versus about 54% from 10 AM to 6 PM.',
-    tags: ['Tableau', 'Python', 'pandas', 'Data Validation', 'Data Storytelling'],
-    liveUrl:
-      'https://public.tableau.com/views/Book1_17941744917780/Dashboard1?:language=en-US&:display_count=n',
-    repoUrl: 'https://github.com/Danorete/spotify-listening-bi',
-    architecture:
-      'A Python pipeline turns the raw Spotify export into aggregated tables, which feed a two-page Tableau Public dashboard.',
-    validated:
-      '0 duplicates, 0 nulls, and 9 of 9 export files combined. The 32-day December gap is flagged, not filled, and UTC is converted to Eastern.',
-    highlights: [
-      { metric: '87,748', label: 'Streams Analyzed' },
-      { metric: '2,071', label: 'Hours Listened' },
-      { metric: '47%', label: 'Streams Skipped' },
-    ],
-    thumbnail: '/projects/spotify-listening-bi/overview.png',
-    thumbnailAlt:
-      'Overview page of the Spotify listening dashboard showing the 47% skip rate, daytime versus overnight comparison, skip rate by hour and monthly listening hours',
-    video: {
-      mp4: '/projects/spotify-listening-bi/skips-demo.mp4',
-      poster: '/projects/spotify-listening-bi/skips-demo-poster.jpg',
-      caption:
-        'A 28-second walkthrough: I skip almost half of what I play, and it depends on the time of day.',
-    },
   },
   {
     title: 'Money Agent: A Budgeting App with an AI Advisor',
