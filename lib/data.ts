@@ -66,10 +66,11 @@ export const experiences: Experience[] = [
     period: 'Jul 2026 – Present',
     location: 'Remote',
     points: [
-      'Evaluated 200+ AI model outputs at 25 to 30 hours weekly, scoring against rubrics and flagging unsupported claims.',
-      'Verified model-generated code for correctness and fact-checked outputs against reliable sources, raising output accuracy across programming and subject areas.',
+      'Evaluated and ranked large language model responses across 2,973 preference ranking tasks and 301 hours, a task volume reached by 1,915 of more than 1 million Handshake AI Fellows (top 0.2 percent).',
+      'Reached 1,000 completed evaluations within 35 days of the first task, then peaked at 1,572 tasks and 125 hours in September 2026, including a 12 day consecutive streak.',
+      'Scored outputs against rubrics, verified model generated code for correctness, and fact checked claims against reliable sources, flagging unsupported statements.',
     ],
-    tags: ['Model evaluation', 'Code review', 'Fact checking', 'Prompt writing'],
+    tags: ['Model evaluation', 'Preference ranking', 'Code review', 'Fact checking', 'Prompt writing'],
   },
   {
     company: 'GSU Career Services Center',
