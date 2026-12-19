@@ -38,7 +38,7 @@
 }
 
 /*
- * Design tokens: warm paper, ink, and one blue accent.
+ * Design tokens: warm paper, ink, and an olive accent.
  * Text pairs are all above 4.5:1 (checked in the PR).
  */
 :root {
@@ -52,7 +52,7 @@
   --popover: #fbfaf7;
   --popover-foreground: #14130f;
 
-  --primary: #1d4ed8;
+  --primary: #485d38;
   --primary-foreground: #ffffff;
 
   --secondary: #ece9e1;
@@ -61,14 +61,14 @@
   --muted: #ece9e1;
   --muted-foreground: #5b574d;
 
-  --accent: #e8edfb;
+  --accent: #e6ebdd;
   --accent-foreground: #14130f;
 
   --destructive: #b42318;
 
   --border: #d9d5ca;
   --input: #85806f;
-  --ring: #1d4ed8;
+  --ring: #485d38;
 
   --radius: 0.25rem;
 }
@@ -83,7 +83,7 @@
     --popover: #15171a;
     --popover-foreground: #f2f0ea;
 
-    --primary: #8aa9ff;
+    --primary: #b5ca9b;
     --primary-foreground: #0e0f11;
 
     --secondary: #1c1f23;
@@ -92,14 +92,14 @@
     --muted: #1c1f23;
     --muted-foreground: #a5a29a;
 
-    --accent: #1a2238;
+    --accent: #273120;
     --accent-foreground: #f2f0ea;
 
     --destructive: #f97066;
 
     --border: #2a2d32;
     --input: #737880;
-    --ring: #8aa9ff;
+    --ring: #b5ca9b;
   }
 }
 
