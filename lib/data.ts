@@ -204,7 +204,7 @@ export const projects: Project[] = [
     ],
   },
   {
-    title: 'What My Skips Say About How I Listen',
+    title: 'What My Short Plays Say About How I Listen',
     blurb:
       'A Tableau Public dashboard built from a year of my own Spotify history (Nov 2025 to Nov 2026), cleaned and validated in Python. 54% of my daytime plays (10 AM to 6 PM) lasted under 30 seconds, compared with 26% overnight (midnight to 5 AM). A play under 30 seconds is my proxy for a skip, not a recorded skip, and sleep listening may explain part of the overnight gap.',
     tags: ['Tableau', 'Python', 'pandas', 'Data Validation', 'Data Storytelling'],
