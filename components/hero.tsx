@@ -28,9 +28,10 @@ export function Hero() {
       aria-labelledby="hero-title"
       className="mx-auto max-w-6xl px-4 pt-8 pb-14 sm:px-6 md:pt-10 md:pb-16"
     >
-      <p className="eyebrow flex items-center gap-2.5">
-        <span aria-hidden className="size-1.5 bg-primary" />
-        {profile.status}
+      <p className="eyebrow flex items-start gap-2.5">
+        {/* Marker sits beside the first line when the status wraps. */}
+        <span aria-hidden className="mt-[0.45em] size-1.5 shrink-0 bg-primary" />
+        <span className="text-balance">{profile.status}</span>
       </p>
 
       <div className="mt-6 grid gap-10 md:grid-cols-12 md:gap-x-8 lg:gap-x-10">
@@ -113,7 +114,7 @@ export function Hero() {
                 <dt className="order-2 mt-1 text-balance text-sm leading-snug text-muted-foreground">
                   <NoBreakCodes text={s.label} />
                 </dt>
-                <dd className="numeric order-1 font-mono text-3xl leading-none tracking-tight">
+                <dd className="numeric order-1 whitespace-nowrap font-mono text-3xl leading-none tracking-tight md:text-2xl lg:text-3xl">
                   {s.metric}
                 </dd>
               </div>

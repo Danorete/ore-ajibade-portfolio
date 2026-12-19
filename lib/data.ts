@@ -8,7 +8,7 @@ export const profile = {
   github: 'https://github.com/danorete',
   linkedin: 'https://www.linkedin.com/in/ore-ajibade',
   status:
-    'Seeking Summer 2027 analytics internships and Fall 2027 AI & data engineering roles',
+    'Seeking Summer 2027 internships and Fall 2027 full-time opportunities in Data Analytics, Business Intelligence, and Applied AI.',
   headline: 'Turning Data into Business Decisions Through Analytics and AI',
   subtitle:
     'B.B.A. in Computer Information Systems (Digital Innovation and Analytics) at Georgia State University · Incoming Finance Intern @ KaMin · Former AI Intern @ BalanX Bio · 1st Place Team, Microsoft AI Agent-A-Thon.',
@@ -220,8 +220,13 @@ export const projects: Project[] = [
       { metric: '54%', label: 'Daytime Plays Under 30s (Skip Proxy)' },
       { metric: '26%', label: 'Overnight Plays Under 30s (Skip Proxy)' },
     ],
-    // Thumbnail and walkthrough video hidden until they are re-exported without the old
-    // 47 percent skip-rate figure. The original files stay in public/projects/spotify-listening-bi/.
+    // FOLLOW-UP (open since Dec 19, 2026): the thumbnail and walkthrough video are hidden because
+    // they show the retired 47 percent skip-rate figure. The original files stay in
+    // public/projects/spotify-listening-bi/ (overview.png, skips-demo.mp4, skips-demo-poster.jpg).
+    // To finish: 1) update the live Tableau Public dashboard (liveUrl above) so it leads with 54%
+    // daytime vs 26% overnight plays under 30 seconds, labeled as a skip proxy, with no 47% figure;
+    // 2) re-export the overview image and the walkthrough video from it; 3) restore the thumbnail,
+    // thumbnailAlt and video fields here, with alt text and caption that call short plays a skip proxy.
   },
   {
     title: 'Link: A Networking Companion for Students',
