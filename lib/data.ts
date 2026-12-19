@@ -9,7 +9,7 @@ export const profile = {
   linkedin: 'https://www.linkedin.com/in/ore-ajibade',
   status:
     'Seeking Summer 2027 analytics internships and Fall 2027 AI & data engineering roles',
-  headline: 'Turning Customer Data into Decisions, with AI Built In',
+  headline: 'Turning Data into Business Decisions Through Analytics and AI',
   subtitle:
     'B.B.A. in Computer Information Systems (Digital Innovation and Analytics) at Georgia State University · Incoming Finance Intern @ KaMin · Former AI Intern @ BalanX Bio · 1st Place Team, Microsoft AI Agent-A-Thon.',
 }
@@ -81,8 +81,8 @@ export const experiences: Experience[] = [
     period: 'Jul 2026 – Present',
     location: 'Remote',
     points: [
-      'Evaluated and ranked large language model responses across 2,973 preference ranking tasks and 301 hours, a task volume reached by 1,915 of more than 1 million Handshake AI Fellows (top 0.2 percent).',
-      'Reached 1,000 completed evaluations within 35 days of the first task, then peaked at 1,572 tasks and 125 hours in September 2026, including a 12 day consecutive streak.',
+      'Completed 2,973 response ranking tasks over 301 hours, placing in the top 0.2 percent of fellows by task volume according to the Handshake AI 2026 year-end recap.',
+      'Evaluated competing AI responses across business and creative writing, technical explanations, academic research and everyday recommendations, writing rationales on reasoning, evidence and organization.',
       'Scored outputs against rubrics, verified model generated code for correctness, and fact checked claims against reliable sources, flagging unsupported statements.',
     ],
     tags: ['Model evaluation', 'Preference ranking', 'Code review', 'Fact checking', 'Prompt writing'],
@@ -220,15 +220,8 @@ export const projects: Project[] = [
       { metric: '54%', label: 'Daytime Plays Under 30s (Skip Proxy)' },
       { metric: '26%', label: 'Overnight Plays Under 30s (Skip Proxy)' },
     ],
-    thumbnail: '/projects/spotify-listening-bi/overview.png',
-    thumbnailAlt:
-      'Overview page of the Spotify listening dashboard showing the share of plays under 30 seconds (a skip proxy), the daytime versus overnight comparison, that share by hour and monthly listening hours',
-    video: {
-      mp4: '/projects/spotify-listening-bi/skips-demo.mp4',
-      poster: '/projects/spotify-listening-bi/skips-demo-poster.jpg',
-      caption:
-        'A 28-second walkthrough: how often my plays end in under 30 seconds, my proxy for a skip, and how that changes with the time of day.',
-    },
+    // Thumbnail and walkthrough video hidden until they are re-exported without the old
+    // 47 percent skip-rate figure. The original files stay in public/projects/spotify-listening-bi/.
   },
   {
     title: 'Link: A Networking Companion for Students',
@@ -301,14 +294,14 @@ export const projects: Project[] = [
       'I handled outreach, gathered mentor feedback during the sprint and pitched the prototype, and directed prompt design questions to the teammate who built the agent logic.',
     tags: ['Microsoft Copilot Studio', 'AI Agents', 'Outlook connector', 'NSBE'],
     architecture:
-      'A Copilot Studio convention companion with a Career Prep module that scores resumes line by line (1 to 100) and offers personalized interview pathways, plus an Outlook connector that pushes event schedules to attendee calendars.',
+      'A Copilot Studio convention companion built by the team: an ATS resume reviewer that grades resume lines on a 1 to 100 scale, a Career Prep module with field-specific guidance, interview practice, and an Outlook connector that syncs event schedules to attendee calendars.',
     validated:
       'Demoed a working app to Microsoft judges and placed 1st.',
     proofUrl: { href: 'https://www.linkedin.com/posts/ore-ajibade_nsbe-microsoftcopilotstudio-aiagents-activity-7441836903118811136-feb-', label: 'LinkedIn post' },
     highlights: [
       { metric: '1st', label: 'Place Winner' },
       { metric: '60 min', label: 'Live Sprint' },
-      { metric: '1–100', label: 'Resume Scoring' },
+      { metric: '1–100', label: 'Resume Line Grading' },
     ],
     thumbnail: '/projects/agent-a-thon/winners-group.jpg',
     thumbnailAlt:
@@ -442,23 +435,6 @@ export type SkillCategory = {
 
 export const skillCategories: SkillCategory[] = [
   {
-    name: 'AI & Agent Engineering',
-    skills: [
-      'Claude Code',
-      'Codex',
-      'Cursor',
-      'Claude API',
-      'OpenAI API',
-      'Ollama',
-      'LM Studio',
-      'Prompt engineering & AI agent development',
-      'LLM tool use (function calling)',
-      'Microsoft Copilot Studio',
-      'Azure OpenAI & AI Foundry',
-      'Model Context Protocol (MCP)',
-    ],
-  },
-  {
     name: 'Data & Analytics',
     skills: [
       'Python (Pandas, NumPy)',
@@ -478,6 +454,23 @@ export const skillCategories: SkillCategory[] = [
       'Gap Analysis',
       'Data validation & reconciliation',
       'Financial Analysis (NPV, Payback, Total Cost of Ownership)',
+    ],
+  },
+  {
+    name: 'AI & Agent Engineering',
+    skills: [
+      'Claude Code',
+      'Codex',
+      'Cursor',
+      'Claude API',
+      'OpenAI API',
+      'Ollama',
+      'LM Studio',
+      'Prompt engineering & AI agent development',
+      'LLM tool use (function calling)',
+      'Microsoft Copilot Studio',
+      'Azure OpenAI & AI Foundry',
+      'Model Context Protocol (MCP)',
     ],
   },
   {
@@ -502,7 +495,6 @@ export const skillCategories: SkillCategory[] = [
     skills: [
       'Microsoft Certified: Azure Fundamentals (AZ-900), May 2026',
       'SQL Beginner to Intermediate Query Writing Boot Camp, eXcelerate (July 2025)',
-      'Past certification: Microsoft Power BI Data Analyst Associate (PL-300), expired',
     ],
   },
 ]

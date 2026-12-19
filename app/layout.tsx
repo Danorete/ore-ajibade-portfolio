@@ -30,7 +30,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'Ore Ajibade — Business & Data Analytics',
     description:
-      'Turning customer data into decisions, with AI built in.',
+      'Turning data into business decisions through analytics and AI.',
     type: 'website',
   },
 }
