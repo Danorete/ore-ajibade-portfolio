@@ -9,53 +9,13 @@ export const profile = {
   linkedin: 'https://www.linkedin.com/in/ore-ajibade',
   status:
     'Seeking Summer 2027 internships and Fall 2027 full-time opportunities in Data Analytics, Business Intelligence, and Applied AI.',
-  headline: 'Turning Data into Business Decisions Through Analytics and AI',
+  headline: 'Business and data analytics student interested in customer behavior and applied AI',
   subtitle:
     'B.B.A. in Computer Information Systems (Digital Innovation and Analytics) at Georgia State University · Incoming Finance Intern @ KaMin · Former AI Intern @ BalanX Bio · 1st Place Team, Microsoft AI Agent-A-Thon.',
 }
 
-export const heroStats = [
-  { label: '1st Place Team @ Microsoft Agent-A-Thon', metric: '1st', icon: 'trophy' },
-  { label: 'Invoice Line Items Cleaned', metric: '1M+', icon: 'database' },
-  { label: 'Handshake AI Tasks, Top 0.2% by Volume', metric: '2,973', icon: 'graph' },
-  { label: 'Microsoft Certified: Azure Fundamentals', metric: 'AZ-900', icon: 'badge' },
-] as const
-
-export const heroFacts = [
-  {
-    label: 'Education',
-    value:
-      'B.B.A. in Computer Information Systems (Digital Innovation and Analytics), Georgia State University',
-    detail: 'Expected May 2027',
-  },
-  {
-    label: 'Founder',
-    value: 'Link, a networking companion for students',
-    detail: 'Nov 2026 to Present · Live demo · 816 automated tests',
-  },
-  {
-    label: 'Next',
-    value: 'Incoming Finance Intern, KaMin (Financial Planning & Analysis)',
-    detail: 'Jan 2027 – Apr 2027',
-  },
-  {
-    label: 'Now',
-    value: 'AI Trainer, Handshake AI · Student Ambassador, GSU Career Services',
-    detail: 'Handshake Jul 2026 – Present · Career Services Aug 2026 – Present',
-  },
-  {
-    label: 'Recent',
-    value: 'AI Intern, BalanX Bio',
-    detail: 'Aug 2026 – Oct 2026 · Remote',
-  },
-  {
-    label: 'Recognition',
-    value: '1st Place Team, Microsoft x NSBE Agent-A-Thon',
-    detail: '60-minute live sprint',
-  },
-] as const
-
 export type Experience = {
+  reflection: string
   company: string
   role: string
   period: string
@@ -67,6 +27,7 @@ export type Experience = {
 export const experiences: Experience[] = [
   {
     company: 'KaMin',
+    reflection: 'I’ll be joining the financial planning and analysis team in January. In my interview, we talked about why I changed my customer groups and what I learned from my Spotify data.',
     role: 'Incoming Finance Intern',
     period: 'Jan 2027 – Apr 2027',
     location: 'Atlanta, GA',
@@ -77,6 +38,7 @@ export const experiences: Experience[] = [
   },
   {
     company: 'Handshake AI',
+    reflection: 'The hard part is explaining why one answer is better. I’ve had to learn to separate what I’d personally prefer from what I can back up with evidence.',
     role: 'AI Trainer',
     period: 'Jul 2026 – Present',
     location: 'Remote',
@@ -89,6 +51,7 @@ export const experiences: Experience[] = [
   },
   {
     company: 'Georgia State University Career Services',
+    reflection: 'I’m a CIS student too, so when someone from my major comes in, I can talk through the projects they’ve done in class and how they might describe them on a résumé. I also work on our employer records and event budgets in Excel.',
     role: 'Student Ambassador',
     period: 'Aug 2026 – Present',
     location: 'Atlanta, GA',
@@ -102,6 +65,7 @@ export const experiences: Experience[] = [
   },
   {
     company: 'BalanX Bio',
+    reflection: 'I worked on the dashboard for an investor demo. One thing I kept coming back to was the wording. A change in someone’s health data can be worth pointing out, but we had to be careful that a suggestion didn’t read like a diagnosis.',
     role: 'AI Intern',
     period: 'Aug 2026 – Oct 2026',
     location: 'Remote',
@@ -115,6 +79,7 @@ export const experiences: Experience[] = [
   },
   {
     company: 'World of Coca-Cola',
+    reflection: 'I’d ask who the souvenir was for and what they liked. That usually told me more about what to recommend than any sales script could. My surprise pack upsell rate stayed at 30% or higher across weeks with very different amounts of foot traffic.',
     role: 'Retail Sales Associate',
     period: 'May 2025 – Jun 2026',
     location: 'Atlanta, GA',
@@ -128,6 +93,7 @@ export const experiences: Experience[] = [
   },
   {
     company: 'Association for Information Systems',
+    reflection: 'I’d email professors and ask for a few minutes at the beginning of class. I especially liked talking to students early in the CIS program, before they felt like they had to be ready for an internship just to meet someone in the field.',
     role: 'Student Ambassador',
     period: 'Aug 2024 – May 2026',
     location: 'Atlanta, GA',
@@ -140,6 +106,7 @@ export const experiences: Experience[] = [
   },
   {
     company: 'eXcelerate Computer Training School',
+    reflection: 'A SQL query can run just fine and still give you the wrong answer. I learned that working with dates in Snowflake, when I had to go back and check the data types.',
     role: 'Data Analytics Trainee',
     period: 'Aug 2024 – Nov 2024',
     location: 'Marietta, GA',
@@ -153,6 +120,8 @@ export const experiences: Experience[] = [
 ]
 
 export type Project = {
+  story?: { title: string; text: string; order: number }
+  shortPlays?: { period: string; share: number }[]
   title: string
   blurb: string
   tags: string[]
@@ -184,9 +153,14 @@ export type Project = {
 
 export const projects: Project[] = [
   {
-    title: 'AI-Powered RFM Customer Segmentation Dashboard',
+    title: 'Customer segmentation with RFM',
+    story: {
+      order: 2,
+      title: 'Why would we try to win back someone who just bought something?',
+      text: 'I was putting my retail dashboard online when I noticed 415 recent buyers in the “At Risk” group. I went back through the rules for how recently, how often and how much people bought. I ended up with ten groups instead of five. That changed who I’d send a win-back offer to. I’d still need to test the offer to know if it worked.',
+    },
     blurb:
-      'Segmented 5,878 customers from 1,067,371 Online Retail II invoice line items into 10 RFM groups, with a memo to protect the 2,530 Champions and Loyal Customers behind 84.7% of revenue and win back the 683 Can\'t Lose Them and At Risk customers behind £1.66M in past spend. A Streamlit dashboard serves the segment table, and a Claude API summary drafts plain language actions per segment.',
+      'Analyzed 5,878 customers by recency, frequency and spending. The top 20% accounted for 77.2% of £17.4 million in purchases. Revised the segmentation after finding 415 recent buyers labeled at risk.',
     tags: ['Python', 'pandas', 'Altair', 'Streamlit', 'Claude API'],
     liveUrl: 'https://ore-rfm-dashboard.streamlit.app/',
     repoUrl: 'https://github.com/Danorete/AI-RFM-Dashboard',
@@ -204,9 +178,18 @@ export const projects: Project[] = [
     ],
   },
   {
-    title: 'What My Short Plays Say About How I Listen',
+    title: 'Spotify listening patterns',
+    story: {
+      order: 3,
+      title: 'Do I listen differently after midnight?',
+      text: 'I tend to try new music during the day and stick to familiar songs at night. When I checked my Spotify history, I found a gap I hadn’t expected to be so big. Then I remembered I sometimes fall asleep with music on. I can measure how long a track played. I can’t tell if I was awake.',
+    },
+    shortPlays: [
+      { period: 'Daytime · 10 am – 6 pm', share: 54 },
+      { period: 'Overnight · midnight – 5 am', share: 26 },
+    ],
     blurb:
-      'A Tableau Public dashboard built from a year of my own Spotify history (Nov 2025 to Nov 2026), cleaned and validated in Python. 54% of my daytime plays (10 AM to 6 PM) lasted under 30 seconds, compared with 26% overnight (midnight to 5 AM). A play under 30 seconds is my proxy for a skip, not a recorded skip, and sleep listening may explain part of the overnight gap.',
+      'Combined nine Spotify exports in Python and visualized 87,748 plays in Tableau. Plays under 30 seconds, a proxy for skips, accounted for 54% of daytime plays and 26% overnight.',
     tags: ['Tableau', 'Python', 'pandas', 'Data Validation', 'Data Storytelling'],
     liveUrl:
       'https://public.tableau.com/views/Book1_17941744917780/Dashboard1?:language=en-US&:display_count=n',
@@ -230,8 +213,13 @@ export const projects: Project[] = [
   },
   {
     title: 'Link: A Networking Companion for Students',
+    story: {
+      order: 1,
+      title: 'I met a recruiter. Now what?',
+      text: 'At Georgia State, I spend a lot of time encouraging students to meet people in their field. That got me thinking about the part after the career fair. You had a good conversation, but a week later, can you remember what you promised to send?',
+    },
     blurb:
-      'I founded Link to help students follow through after meeting a recruiter, alumnus or mentor. It helps them choose who to contact, suggests what to say, and reminds them of the promises they made after a career fair. Link is a working prototype, not yet a business: a public practice demo with fictional data, a private version testers sign in to by invitation, and a proposed pilot for a university career center. No pilot has been approved and there are no customers yet. Link never sends messages for you and never touches LinkedIn, and the student decides what is saved.',
+      'Designed Link, a prototype that helps students remember conversations, plan follow-ups and draft messages after career fairs. Directed AI coding tools and reviewed their implementation.',
     tags: [
       'Python',
       'FastAPI',
@@ -248,7 +236,7 @@ export const projects: Project[] = [
     detailHref: '/projects/link',
     repoNote: 'Private repository, available on request',
     role:
-      'I set the product direction, made and logged 67 product decisions, and directed AI coding agents (Claude Code and Codex) that wrote the code and tests, then reviewed the results.',
+      'I designed Link so students can save a note, set a reminder and draft a message they send themselves. Claude Code and Codex wrote the code and tests. I reviewed their work and decided what to change.',
     architecture:
       'A FastAPI and SQLite app with a plain JavaScript front end. Testers sign in with Google by invitation, and each account gets its own database. Calendar access is read only, and the Gmail connection reads only names, addresses and dates, never a subject line or message. AI is optional, stops at a $16 monthly budget, and never sees private notes when drafting a message.',
     validated:
@@ -264,7 +252,7 @@ export const projects: Project[] = [
       mp4: '/projects/link/demo.mp4',
       poster: '/projects/link/demo-poster.jpg',
       caption:
-        'A 30 second walkthrough of the practice demo with fictional contacts: save who you met, pick a date, see who is due, then copy a draft and send it yourself.',
+        'A 30-second walkthrough using fictional contacts.',
       portrait: true,
     },
     thumbnail: '/projects/link/home.jpg',
@@ -291,12 +279,17 @@ export const projects: Project[] = [
       'Timeline slide with labelled callout boxes marking the three nights of unauthorized visits',
   },
   {
-    title: 'Microsoft AI Hackathon Winner (Agent-A-Thon)',
+    title: 'Microsoft × NSBE Agent-A-Thon',
     award: '1st Place',
+    story: {
+      order: 4,
+      title: 'What I learned from winning my first NSBE sprint',
+      text: 'At my first national NSBE convention, people kept asking me where to go and when to leave. My teammates and I had been piecing together our own schedules too. In an hour, we built and pitched a convention companion that helped students plan their day and prepare for interviews.',
+    },
     blurb:
-      'My team won 1st place against collegiate and industry professional teams in a 60-minute live build at the Microsoft x NSBE National Convention in Baltimore (Mar 2026), presenting a working AI convention companion to Microsoft judges. The prize included a Microsoft Surface Pro 12-inch.',
+      'Won first place with a team at the Microsoft × NSBE Agent-A-Thon. Gathered mentor feedback and pitched a Copilot Studio companion for convention schedules, résumé feedback and interview practice.',
     role:
-      'I handled outreach, gathered mentor feedback during the sprint and pitched the prototype, and directed prompt design questions to the teammate who built the agent logic.',
+      'I talked to mentors and pitched our demo. When the judges asked how the prompts worked, I handed that question to the teammate who built the agent logic. We won first place, and I left wanting to learn how to answer that question myself.',
     tags: ['Microsoft Copilot Studio', 'AI Agents', 'Outlook connector', 'NSBE'],
     architecture:
       'A Copilot Studio convention companion built by the team: an ATS resume reviewer that grades resume lines on a 1 to 100 scale, a Career Prep module with field-specific guidance, interview practice, and an Outlook connector that syncs event schedules to attendee calendars.',
@@ -318,7 +311,7 @@ export const projects: Project[] = [
       'A personal budgeting and debt payoff app that runs on my own Mac. It syncs my bank accounts through Plaid, keeps transfers, refunds and retirement accounts out of spending, and plans around fixed paydays plus gig income. A Claude advisor answers from my own numbers, but it only suggests. It never moves money, and nothing saves until I click.',
     tags: ['Python', 'Streamlit', 'SQLite', 'Plaid API', 'Claude API', 'pytest'],
     role:
-      'An agent-led learning project: Claude Code wrote most of the code while I set the rules, configured the Plaid connections and reviewed the results.',
+      'I built this for my own finances. Claude Code wrote most of the code. I connected Plaid, set the spending rules and checked the results.',
     architecture:
       'A local Streamlit and SQLite app where Plaid sync and CSV imports feed one ledger without double counting. Fixed paydays plus a conservative weekly gig floor, after a set aside for tax and gas, drive a 14 day cash forecast, and Claude reaches the data only through 11 read only tools.',
     validated:
@@ -404,7 +397,7 @@ export const projects: Project[] = [
       'Onboarding Copilot answering a question with cited table and column sources open',
   },
   {
-    title: 'WNBA: Womansports Negativity Blocking Assistant',
+    title: 'Moderation support for women’s sports',
     blurb:
       'Led a team of 4 at the Microsoft Garage "Code for Change" hackathon (Sep 2026, Microsoft Atlanta office) as team lead and AI engineer. We built an advisory moderation agent for harassment of women athletes, with every enforcement decision left to a human moderator.',
     tags: ['Microsoft AI Foundry', 'Agent Framework SDK', 'Azure OpenAI', 'Python'],
@@ -419,12 +412,12 @@ export const projects: Project[] = [
     ],
   },
   {
-    title: 'AI-Powered Python Study Tutor',
+    title: 'Python study tutor',
     blurb:
       'A study app for practicing Python fundamentals. It serves problems chapter by chapter, uses Claude to coach students with Socratic hints instead of giving answers, and adds spaced repetition, exam simulation, and progress tracking.',
     tags: ['Python', 'JavaScript', 'Claude API', 'Spaced Repetition'],
     role:
-      'An agent-led learning project: AI coding agents generated the practice tools, and I used them to build independent code review skills.',
+      'I wanted to get better at reviewing the code AI writes for me. I used coding agents to build a tutor that gives me hints while I work through the problems myself.',
     highlights: [
       { metric: '242', label: 'Practice Problems' },
       { metric: '16', label: 'Textbook Topics' },

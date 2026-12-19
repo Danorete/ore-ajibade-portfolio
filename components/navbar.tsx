@@ -7,8 +7,8 @@ import { cn } from '@/lib/utils'
 
 const links = [
   { href: '#about', id: 'about', label: 'About' },
-  { href: '#experience', id: 'experience', label: 'Experience' },
   { href: '#projects', id: 'projects', label: 'Projects' },
+  { href: '#experience', id: 'experience', label: 'Experience' },
   { href: '#skills', id: 'skills', label: 'Skills' },
   { href: '#contact', id: 'contact', label: 'Contact' },
 ]

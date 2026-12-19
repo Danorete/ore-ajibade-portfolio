@@ -30,7 +30,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'Ore Ajibade — Business & Data Analytics',
     description:
-      'Turning data into business decisions through analytics and AI.',
+      'I’m Ore, a Georgia State CIS student in Atlanta. Explore my work on customer behavior, music listening and student networking.',
     type: 'website',
   },
 }

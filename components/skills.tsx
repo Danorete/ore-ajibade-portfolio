@@ -13,8 +13,7 @@ export function Skills() {
       id="skills"
       index="03"
       label="Skills"
-      title="Tools, methods & credentials"
-      intro="Grouped by the kind of work they support, with credentials listed separately."
+      title="What I use"
     >
       <dl className="border-b border-border">
         {skillCategories.map((c) => {
@@ -26,9 +25,6 @@ export function Skills() {
             >
               <dt>
                 <span className="eyebrow block !text-foreground">{c.name}</span>
-                <span className="numeric mt-1 block font-mono text-xs text-muted-foreground">
-                  {String(c.skills.length).padStart(2, '0')} items
-                </span>
               </dt>
               <dd>
                 {isCerts ? (

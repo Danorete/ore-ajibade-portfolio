@@ -8,7 +8,6 @@ export function Hobbies() {
       index="05"
       label="Off the clock"
       title="Outside of work"
-      intro="What keeps me curious and balanced."
     >
       <dl className="grid gap-x-10 border-t border-border sm:grid-cols-2">
         {hobbies.map((h) => (
