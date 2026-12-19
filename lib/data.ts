@@ -1,6 +1,6 @@
 export const profile = {
   name: 'Ore Ajibade',
-  role: 'AI & Data Analytics',
+  role: 'Business & Data Analytics',
   location: 'Atlanta, GA',
   email: 'danorete@gmail.com',
   phone: '(470) 269-3298',
@@ -9,16 +9,16 @@ export const profile = {
   linkedin: 'https://www.linkedin.com/in/ore-ajibade',
   status:
     'Seeking Summer 2027 analytics internships and Fall 2027 AI & data engineering roles',
-  headline: 'Bridging Data Analytics, Graph RAG & Intelligent AI Systems',
+  headline: 'Turning Customer Data into Decisions, with AI Built In',
   subtitle:
-    'B.B.A. in Computer Information Systems (Digital Innovation and Analytics) at Georgia State University · Former AI Intern @ BalanX Bio · 1st Place Microsoft AI Hackathon Winner.',
+    'B.B.A. in Computer Information Systems (Digital Innovation and Analytics) at Georgia State University · Incoming Finance Intern @ KaMin · Former AI Intern @ BalanX Bio · 1st Place Team, Microsoft AI Agent-A-Thon.',
 }
 
 export const heroStats = [
-  { label: '1st Place @ Microsoft Hackathon', metric: '1st', icon: 'trophy' },
-  { label: 'Records Analyzed', metric: '1M+', icon: 'database' },
-  { label: 'Graph RAG & Neo4j', metric: 'RAG', icon: 'graph' },
-  { label: 'PL-300 & AZ-900 Certified', metric: '2×', icon: 'badge' },
+  { label: '1st Place Team @ Microsoft Agent-A-Thon', metric: '1st', icon: 'trophy' },
+  { label: 'Invoice Line Items Cleaned', metric: '1M+', icon: 'database' },
+  { label: 'Handshake AI Tasks, Top 0.2% by Volume', metric: '2,973', icon: 'graph' },
+  { label: 'Microsoft Certified: Azure Fundamentals', metric: 'AZ-900', icon: 'badge' },
 ] as const
 
 export const heroFacts = [
@@ -34,6 +34,11 @@ export const heroFacts = [
     detail: 'Nov 2026 to Present · Live demo · 816 automated tests',
   },
   {
+    label: 'Next',
+    value: 'Incoming Finance Intern, KaMin (Financial Planning & Analysis)',
+    detail: 'Jan 2027 – Apr 2027',
+  },
+  {
     label: 'Now',
     value: 'AI Trainer, Handshake AI · Student Ambassador, GSU Career Services',
     detail: 'Handshake Jul 2026 – Present · Career Services Aug 2026 – Present',
@@ -45,7 +50,7 @@ export const heroFacts = [
   },
   {
     label: 'Recognition',
-    value: '1st Place, Microsoft x NSBE Agent-A-Thon',
+    value: '1st Place Team, Microsoft x NSBE Agent-A-Thon',
     detail: '60-minute live sprint',
   },
 ] as const
@@ -61,6 +66,16 @@ export type Experience = {
 
 export const experiences: Experience[] = [
   {
+    company: 'KaMin',
+    role: 'Incoming Finance Intern',
+    period: 'Jan 2027 – Apr 2027',
+    location: 'Atlanta, GA',
+    points: [
+      'Accepted an internship with the Financial Planning & Analysis team, scheduled for January 4 through April 2, 2027.',
+    ],
+    tags: ['FP&A', 'Incoming'],
+  },
+  {
     company: 'Handshake AI',
     role: 'AI Trainer',
     period: 'Jul 2026 – Present',
@@ -73,16 +88,17 @@ export const experiences: Experience[] = [
     tags: ['Model evaluation', 'Preference ranking', 'Code review', 'Fact checking', 'Prompt writing'],
   },
   {
-    company: 'GSU Career Services Center',
+    company: 'Georgia State University Career Services',
     role: 'Student Ambassador',
     period: 'Aug 2026 – Present',
     location: 'Atlanta, GA',
     points: [
-      'Helped 50 to 100 students every week with resume reviews, interview advice, and career center services at Georgia State.',
-      "Scheduled 10 to 15 student appointments every day across the center's resume, interview, and career services.",
-      'Reached 50+ students at the weeklong Resume Days event through printed pamphlets and presentations, onboarding students onto VMock automated feedback.',
+      'Support 50 to 100 students weekly and schedule 10 to 15 appointments daily, handling check-ins, phone calls and email inquiries during front-desk rotations.',
+      'Promote career events through classroom visits and flyers, reaching more than 50 students during Résumé Days, and give preliminary résumé guidance when advisors are occupied.',
+      'Rebuilt a seven-sheet Excel workbook for employer relations, adding filterable tables, automatic numbering and dropdown status tracking.',
+      'Organized $23,500 in event expenses, flagged a missing $500 expense, and built an Excel summary that revealed a $1,231 budget overage across four categories.',
     ],
-    tags: ['VMock', 'Appointment scheduling', 'Event logistics'],
+    tags: ['Excel', 'Budget reporting', 'Event promotion', 'Front desk'],
   },
   {
     company: 'BalanX Bio',
@@ -98,17 +114,17 @@ export const experiences: Experience[] = [
     tags: ['Python', 'pandas', 'NumPy', 'Streamlit', 'Altair', 'Claude Code'],
   },
   {
-    company: 'The Coca-Cola Company',
-    role: 'Sales Representative',
+    company: 'World of Coca-Cola',
+    role: 'Retail Sales Associate',
     period: 'May 2025 – Jun 2026',
     location: 'Atlanta, GA',
     points: [
-      'Ranked in the top 5% of associates by weekly revenue across 500+ daily customer interactions, and outperformed the peer average by 40% during peak promotional cycles.',
-      'Contributed to a 10% year-over-year store revenue increase by building high-traffic product displays.',
-      'Cut out-of-stock occurrences by 25% by scanning shelf stock with handheld technology and ordering to demand and expiry.',
-      'Reconciled cash, product, and system records within the same shift, held register and inventory variance within 0.5%, and resolved $1,000+ in cumulative discrepancies across $1M in monthly store volume.',
+      'Regularly ranked among the top 10 associates for surprise pack upselling, keeping an upsell rate of at least 30% across weeks of roughly 100 to 700 transactions.',
+      'Asked visitors about their interests, budgets and gift recipients before recommending beverages, merchandise and souvenir packs, and was regularly called to the register when the team\'s upselling rate fell.',
+      'Reduced stockouts by 25% through handheld inventory scans and ordering based on demand and expiration dates.',
+      'Built merchandise displays in high-traffic areas during a year when store revenue grew 10%, and mentored new associates on sales techniques, earning a "Be the Role Model" Kudos award.',
     ],
-    tags: ['Inventory Optimization', 'Variance Analysis', 'Transaction Reconciliation'],
+    tags: ['Upselling', 'Consultative selling', 'Inventory management'],
   },
   {
     company: 'Association for Information Systems',
@@ -116,10 +132,11 @@ export const experiences: Experience[] = [
     period: 'Aug 2024 – May 2026',
     location: 'Atlanta, GA',
     points: [
-      'Coordinated professional networking panels and tech workshops that connected CIS majors with industry recruiters.',
-      'Managed attendee registration and feedback data, graphing turnout and analyzing post-event feedback to align session topics with student career interests, and presented the findings to program leadership.',
+      'Secured faculty permission to speak in CIS classes and promoted panels and workshops as a way to meet mentors and build professional networks.',
+      'Recommended more frequent Instagram posts after comparing outreach across campus clubs, and advised the social media team on what each post should feature.',
+      'Charted attendance and analyzed post-event feedback, then presented the findings to AIS leadership to guide event timing, topics and promotion.',
     ],
-    tags: ['Leadership', 'Event Analytics', 'Networking'],
+    tags: ['Classroom outreach', 'Event analytics', 'Social media strategy'],
   },
   {
     company: 'eXcelerate Computer Training School',
@@ -169,27 +186,27 @@ export const projects: Project[] = [
   {
     title: 'AI-Powered RFM Customer Segmentation Dashboard',
     blurb:
-      'Segmented 5,878 customers from 1,067,371 Online Retail II retail records into 10 RFM groups, with a memo to protect the 2,530 Champions and Loyal Customers behind 84.7% of revenue and win back the 683 Can\'t Lose Them and At Risk customers behind £1.66M in past spend. A Streamlit dashboard serves the segment table, and a Claude API summary drafts plain language actions per segment.',
-    tags: ['Python', 'pandas', 'Streamlit', 'Claude API'],
+      'Segmented 5,878 customers from 1,067,371 Online Retail II invoice line items into 10 RFM groups, with a memo to protect the 2,530 Champions and Loyal Customers behind 84.7% of revenue and win back the 683 Can\'t Lose Them and At Risk customers behind £1.66M in past spend. A Streamlit dashboard serves the segment table, and a Claude API summary drafts plain language actions per segment.',
+    tags: ['Python', 'pandas', 'Altair', 'Streamlit', 'Claude API'],
     liveUrl: 'https://ore-rfm-dashboard.streamlit.app/',
     repoUrl: 'https://github.com/Danorete/AI-RFM-Dashboard',
     thumbnail: '/projects/rfm-dashboard/card.jpg',
     thumbnailAlt:
       'Customer Segment AI Insights dashboard with an RFM segment table and a bar chart of customers per segment',
     architecture:
-      'A pandas pipeline cleans 1,067,371 raw retail records (invoice line items) to 779,425 records and 5,878 customers, and a scoring script writes one results file. The Streamlit app only reads that file, so scoring stays independently testable, and the Claude summary sees segment counts only.',
+      'A pandas pipeline cleans 1,067,371 invoice line items to 779,425 purchase records and 5,878 customers, and a scoring script writes one results file. The Streamlit app only reads that file, so scoring stays independently testable, and the Claude summary sees segment counts only.',
     validated:
-      'Segments sum to all 5,878 customers and £17,374,804.27 in revenue. The win back offers still need a 60 day holdout test before any lift is claimed.',
+      'Segments sum to all 5,878 customers and £17,374,804.27 in revenue. Version 2 moved 3,033 customers (51.6%) into new groups after I found 415 recent buyers labeled At Risk; that is a relabeling, not a measured accuracy gain. The win back offers still need a 60 day holdout test before any lift is claimed.',
     highlights: [
       { metric: '5,878', label: 'Customers Segmented' },
       { metric: '77.2%', label: 'Revenue from Top 20%' },
-      { metric: '1.07M', label: 'Retail Records Cleaned' },
+      { metric: '1.07M', label: 'Invoice Line Items Cleaned' },
     ],
   },
   {
     title: 'What My Skips Say About How I Listen',
     blurb:
-      'A Tableau Public dashboard built from a year of my own Spotify history (Nov 2025 to Nov 2026), cleaned and validated in Python. I skip 47% of streams overall, but only about 26% between midnight and 5 AM versus about 54% from 10 AM to 6 PM.',
+      'A Tableau Public dashboard built from a year of my own Spotify history (Nov 2025 to Nov 2026), cleaned and validated in Python. 54% of my daytime plays (10 AM to 6 PM) lasted under 30 seconds, compared with 26% overnight (midnight to 5 AM). A play under 30 seconds is my proxy for a skip, not a recorded skip, and sleep listening may explain part of the overnight gap.',
     tags: ['Tableau', 'Python', 'pandas', 'Data Validation', 'Data Storytelling'],
     liveUrl:
       'https://public.tableau.com/views/Book1_17941744917780/Dashboard1?:language=en-US&:display_count=n',
@@ -197,20 +214,20 @@ export const projects: Project[] = [
     architecture:
       'A Python pipeline turns the raw Spotify export into aggregated tables, which feed a two-page Tableau Public dashboard.',
     validated:
-      '0 duplicates, 0 nulls, and 9 of 9 export files combined. The 32-day December gap is flagged, not filled, and UTC is converted to Eastern.',
+      '0 duplicates, 0 nulls, and 9 of 9 export files combined. Play counts matched Spotify Wrapped for nine of the top ten tracks within two plays. The 32-day December gap is flagged, not filled, and UTC is converted to Eastern.',
     highlights: [
-      { metric: '87,748', label: 'Streams Analyzed' },
-      { metric: '2,071', label: 'Hours Listened' },
-      { metric: '47%', label: 'Streams Skipped' },
+      { metric: '87,748', label: 'Plays Analyzed' },
+      { metric: '54%', label: 'Daytime Plays Under 30s (Skip Proxy)' },
+      { metric: '26%', label: 'Overnight Plays Under 30s (Skip Proxy)' },
     ],
     thumbnail: '/projects/spotify-listening-bi/overview.png',
     thumbnailAlt:
-      'Overview page of the Spotify listening dashboard showing the 47% skip rate, daytime versus overnight comparison, skip rate by hour and monthly listening hours',
+      'Overview page of the Spotify listening dashboard showing the share of plays under 30 seconds (a skip proxy), the daytime versus overnight comparison, that share by hour and monthly listening hours',
     video: {
       mp4: '/projects/spotify-listening-bi/skips-demo.mp4',
       poster: '/projects/spotify-listening-bi/skips-demo-poster.jpg',
       caption:
-        'A 28-second walkthrough: I skip almost half of what I play, and it depends on the time of day.',
+        'A 28-second walkthrough: how often my plays end in under 30 seconds, my proxy for a skip, and how that changes with the time of day.',
     },
   },
   {
@@ -269,7 +286,7 @@ export const projects: Project[] = [
     highlights: [
       { metric: '54/54', label: 'Attacks Caught' },
       { metric: '0', label: 'False Alarms' },
-      { metric: '630', label: 'Fake Tickets Traced' },
+      { metric: '630', label: 'Unsupported Tickets Traced' },
     ],
     detailHref: '/projects/piedmont-ledger',
     thumbnailAlt:
@@ -279,7 +296,9 @@ export const projects: Project[] = [
     title: 'Microsoft AI Hackathon Winner (Agent-A-Thon)',
     award: '1st Place',
     blurb:
-      'Won 1st place against collegiate and industry professional teams in a 60-minute live build at the Microsoft x NSBE National Convention in Baltimore (Mar 2026), presenting a working AI convention companion to Microsoft judges. The prize included a Microsoft Surface Pro 12-inch.',
+      'My team won 1st place against collegiate and industry professional teams in a 60-minute live build at the Microsoft x NSBE National Convention in Baltimore (Mar 2026), presenting a working AI convention companion to Microsoft judges. The prize included a Microsoft Surface Pro 12-inch.',
+    role:
+      'I handled outreach, gathered mentor feedback during the sprint and pitched the prototype, and directed prompt design questions to the teammate who built the agent logic.',
     tags: ['Microsoft Copilot Studio', 'AI Agents', 'Outlook connector', 'NSBE'],
     architecture:
       'A Copilot Studio convention companion with a Career Prep module that scores resumes line by line (1 to 100) and offers personalized interview pathways, plus an Outlook connector that pushes event schedules to attendee calendars.',
@@ -298,8 +317,10 @@ export const projects: Project[] = [
   {
     title: 'Money Agent: A Budgeting App with an AI Advisor',
     blurb:
-      'A personal budgeting and debt payoff app I built and run on my own Mac. It syncs my Chase and Navy Federal accounts through Plaid, keeps transfers, refunds and retirement accounts out of spending, and plans around fixed paydays plus gig income. A Claude advisor answers from my own numbers, but it only suggests. It never moves money, and nothing saves until I click.',
+      'A personal budgeting and debt payoff app that runs on my own Mac. It syncs my bank accounts through Plaid, keeps transfers, refunds and retirement accounts out of spending, and plans around fixed paydays plus gig income. A Claude advisor answers from my own numbers, but it only suggests. It never moves money, and nothing saves until I click.',
     tags: ['Python', 'Streamlit', 'SQLite', 'Plaid API', 'Claude API', 'pytest'],
+    role:
+      'An agent-led learning project: Claude Code wrote most of the code while I set the rules, configured the Plaid connections and reviewed the results.',
     architecture:
       'A local Streamlit and SQLite app where Plaid sync and CSV imports feed one ledger without double counting. Fixed paydays plus a conservative weekly gig floor, after a set aside for tax and gas, drive a 14 day cash forecast, and Claude reaches the data only through 11 read only tools.',
     validated:
@@ -402,8 +423,10 @@ export const projects: Project[] = [
   {
     title: 'AI-Powered Python Study Tutor',
     blurb:
-      'A study app I built to practice Python fundamentals. It serves problems chapter by chapter, uses Claude to coach students with Socratic hints instead of giving answers, and adds spaced repetition, exam simulation, and progress tracking.',
+      'A study app for practicing Python fundamentals. It serves problems chapter by chapter, uses Claude to coach students with Socratic hints instead of giving answers, and adds spaced repetition, exam simulation, and progress tracking.',
     tags: ['Python', 'JavaScript', 'Claude API', 'Spaced Repetition'],
+    role:
+      'An agent-led learning project: AI coding agents generated the practice tools, and I used them to build independent code review skills.',
     highlights: [
       { metric: '242', label: 'Practice Problems' },
       { metric: '16', label: 'Textbook Topics' },
@@ -421,9 +444,8 @@ export const skillCategories: SkillCategory[] = [
   {
     name: 'AI & Agent Engineering',
     skills: [
-      'Graph RAG',
-      'Neo4j',
       'Claude Code',
+      'Codex',
       'Cursor',
       'Claude API',
       'OpenAI API',
@@ -444,18 +466,18 @@ export const skillCategories: SkillCategory[] = [
       'PostgreSQL / PostGIS',
       'SQLite',
       'Plaid API (bank transaction sync)',
-      'Excel / CSV',
+      'Excel (PivotTables, lookups, SUMIFS, budget variance)',
       'Snowflake',
-      'Databricks',
       'Power BI',
       'DAX & star-schema modeling',
-      'Tableau',
+      'Tableau Public',
+      'Altair & Matplotlib',
       'Streamlit',
       'RFM Segmentation',
       'Descriptive Statistics',
       'Gap Analysis',
       'Data validation & reconciliation',
-      'Financial Metrics (ROI, Margins)',
+      'Financial Analysis (NPV, Payback, Total Cost of Ownership)',
     ],
   },
   {
@@ -478,9 +500,9 @@ export const skillCategories: SkillCategory[] = [
   {
     name: 'Certifications',
     skills: [
-      'Microsoft Certified: Power BI Data Analyst Associate (PL-300)',
-      'Microsoft Certified: Azure Fundamentals (AZ-900)',
-      'SQL Query Writing Boot Camp, eXcelerate (July 2025)',
+      'Microsoft Certified: Azure Fundamentals (AZ-900), May 2026',
+      'SQL Beginner to Intermediate Query Writing Boot Camp, eXcelerate (July 2025)',
+      'Past certification: Microsoft Power BI Data Analyst Associate (PL-300), expired',
     ],
   },
 ]
@@ -491,7 +513,7 @@ export const education = {
     'B.B.A. in Computer Information Systems, Concentration in Digital Innovation and Analytics',
   expected: 'Expected May 2027',
   honors: [
-    'Starks Scholarship — Full Tuition Merit Award',
+    'Starks Scholarship, full tuition',
     "Dean's List — Summer 2024, Spring 2025",
     'Honorable Mention — Microsoft x AIS GSU Data Dive, Cybersecurity Track (Oct 2026)',
   ],
@@ -503,6 +525,9 @@ export const education = {
     'Corporation Finance',
     'Micro & Macroeconomics',
     'Marketing Management',
+    'Managing with AI',
+    'Data Management for AI',
+    'Systems Analysis',
   ],
 }
 
