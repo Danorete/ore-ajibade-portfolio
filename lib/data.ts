@@ -8,7 +8,7 @@ export const profile = {
   github: 'https://github.com/danorete',
   linkedin: 'https://www.linkedin.com/in/ore-ajibade',
   status:
-    'Seeking Summer 2027 internships and Fall 2027 full-time opportunities in Data Analytics, Business Intelligence, and Applied AI.',
+    'I’m looking for a full-time role in data analytics, business intelligence or applied AI. I’m also open to summer 2027 internships.',
   headline: 'Business and data analytics student interested in customer behavior and applied AI',
   subtitle:
     'B.B.A. in Computer Information Systems (Digital Innovation and Analytics) at Georgia State University · Incoming Finance Intern @ KaMin · Former AI Intern @ BalanX Bio · 1st Place Team, Microsoft AI Agent-A-Thon.',
@@ -38,9 +38,9 @@ export const experiences: Experience[] = [
   },
   {
     company: 'Handshake AI',
-    reflection: 'The hard part is explaining why one answer is better. I’ve had to learn to separate what I’d personally prefer from what I can back up with evidence.',
+    reflection: 'The hard part was explaining why I picked one answer over another. I learned to separate what I liked about an answer from what I could back up with evidence.',
     role: 'AI Trainer',
-    period: 'Jul 2026 – Present',
+    period: 'Jul 2026 – Dec 2026',
     location: 'Remote',
     points: [
       'Completed 2,973 response ranking tasks over 301 hours, placing in the top 0.2 percent of fellows by task volume according to the Handshake AI 2026 year-end recap.',
@@ -120,7 +120,7 @@ export const experiences: Experience[] = [
 ]
 
 export type Project = {
-  story?: { title: string; text: string; order: number }
+  story: { title: string; text: string; reflection?: string; order?: number }
   shortPlays?: { period: string; share: number }[]
   title: string
   blurb: string
@@ -156,8 +156,8 @@ export const projects: Project[] = [
     title: 'Customer segmentation with RFM',
     story: {
       order: 2,
-      title: 'Why would we try to win back someone who just bought something?',
-      text: 'I was putting my retail dashboard online when I noticed 415 recent buyers in the “At Risk” group. I went back through the rules for how recently, how often and how much people bought. I ended up with ten groups instead of five. That changed who I’d send a win-back offer to. I’d still need to test the offer to know if it worked.',
+      title: 'Which customers should we try to win back?',
+      text: 'I grouped customers by how recently they’d bought something, how often they came back and how much they spent. Then I noticed 415 recent buyers in the “At Risk” group. Why would I send someone a “we miss you” offer if they just bought something? I reworked the rules and went from five groups to ten. I’d still have to test whether the offers actually bring people back.',
     },
     blurb:
       'Analyzed 5,878 customers by recency, frequency and spending. The top 20% accounted for 77.2% of £17.4 million in purchases. Revised the segmentation after finding 415 recent buyers labeled at risk.',
@@ -181,8 +181,9 @@ export const projects: Project[] = [
     title: 'Spotify listening patterns',
     story: {
       order: 3,
-      title: 'Do I listen differently after midnight?',
-      text: 'I tend to try new music during the day and stick to familiar songs at night. When I checked my Spotify history, I found a gap I hadn’t expected to be so big. Then I remembered I sometimes fall asleep with music on. I can measure how long a track played. I can’t tell if I was awake.',
+      title: 'I wanted my Spotify Wrapped early.',
+      text: 'It was November, and I wanted to see which songs I’d played the most. So I downloaded my listening history and made my own Wrapped. I wasn’t looking for a pattern in when I skipped songs, but one stood out. During the day, 54% of my plays lasted less than 30 seconds. Overnight, that dropped to 26%.',
+      reflection: 'Does that mean I skip fewer songs at night? Maybe. I also fall asleep with music on sometimes. Spotify can tell me how long a song played, but it can’t tell me if I was awake.',
     },
     shortPlays: [
       { period: 'Daytime · 10 am – 6 pm', share: 54 },
@@ -216,7 +217,7 @@ export const projects: Project[] = [
     story: {
       order: 1,
       title: 'I met a recruiter. Now what?',
-      text: 'At Georgia State, I spend a lot of time encouraging students to meet people in their field. That got me thinking about the part after the career fair. You had a good conversation, but a week later, can you remember what you promised to send?',
+      text: 'At Georgia State, I encourage students to talk to recruiters. But a week after a career fair, can you remember what you promised to send? I designed Link so students can save a quick note, set a reminder and draft a follow-up.',
     },
     blurb:
       'Designed Link, a prototype that helps students remember conversations, plan follow-ups and draft messages after career fairs. Directed AI coding tools and reviewed their implementation.',
@@ -236,7 +237,7 @@ export const projects: Project[] = [
     detailHref: '/projects/link',
     repoNote: 'Private repository, available on request',
     role:
-      'I designed Link so students can save a note, set a reminder and draft a message they send themselves. Claude Code and Codex wrote the code and tests. I reviewed their work and decided what to change.',
+      'A coworker tried the demo and found the first screen overwhelming. I cut it from 193 words to 69 and gave students one question to start with. Claude Code and Codex wrote the code and tests. I reviewed their work and decided what to change.',
     architecture:
       'A FastAPI and SQLite app with a plain JavaScript front end. Testers sign in with Google by invitation, and each account gets its own database. Calendar access is read only, and the Gmail connection reads only names, addresses and dates, never a subject line or message. AI is optional, stops at a $16 monthly budget, and never sees private notes when drafting a message.',
     validated:
@@ -261,6 +262,10 @@ export const projects: Project[] = [
   },
   {
     title: 'The Piedmont Ledger',
+    story: {
+      title: 'Is a 2 a.m. request suspicious?',
+      text: 'Our team investigated a simulated ticketing breach. Flagging nighttime activity caught all 54 malicious requests. It also flagged one company 52 times for copying its own list at 2 a.m. every night. When we compared each client’s activity with its usual pattern, we caught all 54 with no false alarms in the simulation.',
+    },
     award: 'Honorable Mention',
     blurb:
       'A team investigation of a simulated ticketing-system breach, with a tested alert and a six-week plan',
@@ -283,7 +288,7 @@ export const projects: Project[] = [
     award: '1st Place',
     story: {
       order: 4,
-      title: 'What I learned from winning my first NSBE sprint',
+      title: 'Where do I need to be, and when should I leave?',
       text: 'At my first national NSBE convention, people kept asking me where to go and when to leave. My teammates and I had been piecing together our own schedules too. In an hour, we built and pitched a convention companion that helped students plan their day and prepare for interviews.',
     },
     blurb:
@@ -307,6 +312,10 @@ export const projects: Project[] = [
   },
   {
     title: 'Money Agent: A Budgeting App with an AI Advisor',
+    story: {
+      title: 'How much am I actually spending?',
+      text: 'If I move money between my accounts, it looks like money left one of them. Counting that as spending would throw off my budget. I set up Money Agent to exclude transfers and refunds and keep retirement accounts separate.',
+    },
     blurb:
       'A personal budgeting and debt payoff app that runs on my own Mac. It syncs my bank accounts through Plaid, keeps transfers, refunds and retirement accounts out of spending, and plans around fixed paydays plus gig income. A Claude advisor answers from my own numbers, but it only suggests. It never moves money, and nothing saves until I click.',
     tags: ['Python', 'Streamlit', 'SQLite', 'Plaid API', 'Claude API', 'pytest'],
@@ -334,6 +343,10 @@ export const projects: Project[] = [
   },
   {
     title: 'MaternalGrid',
+    story: {
+      title: 'What happens if a hospital stops delivering babies?',
+      text: 'I led the data and backend work for our team’s map of maternity care in Georgia. Before we could model a closure, I checked the three datasets we’d been given. None matched the public health records we checked them against. We added 18 checks that run every time we load the data.',
+    },
     award: 'Best Use of ElevenLabs',
     blurb:
       'Data and backend lead at HackHers 2026 (HealthHER track), where the team won Best Use of ElevenLabs: a planning tool that shows where Georgia women live too far from labor and delivery care and lets planners simulate closing or opening a delivering hospital. Travel times are modeled, not routed drive times.',
@@ -355,6 +368,10 @@ export const projects: Project[] = [
   },
   {
     title: 'Resume Extraction Field Notes',
+    story: {
+      title: 'Which AI model reads a résumé most accurately?',
+      text: 'I tested four models against an answer key I wrote for six sample résumés. Three models passed every résumé. To choose between those three, I had to look at how fast they were and how much text they returned.',
+    },
     blurb:
       'A reproducible benchmark of four AI models extracting structured data from resumes, scored against a hand-written answer key with blind peer judging. Three of four models passed every resume; speed and output size, not accuracy, separated them.',
     tags: ['Python', 'LLM Evaluation', 'Prompt Engineering', 'Streamlit', 'Benchmarking'],
@@ -374,6 +391,10 @@ export const projects: Project[] = [
   },
   {
     title: 'PromptPath Onboarding Copilot',
+    story: {
+      title: 'How would a new hire know which column to trust?',
+      text: 'At HackATL, we started with a tool for practicing how to direct a coding agent. That’s the demo in the video. On Saturday, I led our team in a different direction. We built a copilot that shows new hires which table and column each answer comes from so they can check it themselves.',
+    },
     blurb:
       'I led the HackATL 2026 team through a Saturday pivot from PromptPath, a practice console where a learner directs an AI coding agent and a manager reviews the result (shown in the video), to a privacy-first Onboarding Copilot. The Copilot, built in one day, maps an unfamiliar dataset for a new hire, strips sensitive values from questions before they reach a model, and cites the table and column behind every answer.',
     tags: ['Streamlit', 'Claude API', 'Python', 'Data Privacy', 'Team Leadership'],
@@ -398,6 +419,10 @@ export const projects: Project[] = [
   },
   {
     title: 'Moderation support for women’s sports',
+    story: {
+      title: 'Where does trash talk cross the line into harassment?',
+      text: 'I led a team of four building a tool to help moderators review posts about women athletes. In our small test, it flagged all 10 harassment examples and none of the 15 examples of banter. A human moderator still decides what to do.',
+    },
     blurb:
       'Led a team of 4 at the Microsoft Garage "Code for Change" hackathon (Sep 2026, Microsoft Atlanta office) as team lead and AI engineer. We built an advisory moderation agent for harassment of women athletes, with every enforcement decision left to a human moderator.',
     tags: ['Microsoft AI Foundry', 'Agent Framework SDK', 'Azure OpenAI', 'Python'],
@@ -413,11 +438,13 @@ export const projects: Project[] = [
   },
   {
     title: 'Python study tutor',
+    story: {
+      title: 'How can I get better at checking the code AI writes?',
+      text: 'I use AI to code pretty often, so I wanted more practice writing Python on my own. The funny part is that AI agents wrote most of the tutor. When I’m practicing, though, Claude gives me hints and I have to write the solution myself.',
+    },
     blurb:
       'A study app for practicing Python fundamentals. It serves problems chapter by chapter, uses Claude to coach students with Socratic hints instead of giving answers, and adds spaced repetition, exam simulation, and progress tracking.',
     tags: ['Python', 'JavaScript', 'Claude API', 'Spaced Repetition'],
-    role:
-      'I wanted to get better at reviewing the code AI writes for me. I used coding agents to build a tutor that gives me hints while I work through the problems myself.',
     highlights: [
       { metric: '242', label: 'Practice Problems' },
       { metric: '16', label: 'Textbook Topics' },

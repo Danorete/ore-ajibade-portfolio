@@ -10,11 +10,17 @@ import { YouTubeClip } from './youtube-clip'
 export function Projects() {
   const piedmontThumb = getCardThumbnail()
 
-  const featured = projects.filter(p => p.story).sort((a, b) => a.story!.order - b.story!.order)
-  const other = projects.filter(p => !p.story)
+  const featured = projects.filter(p => p.story.order !== undefined).sort((a, b) => a.story.order! - b.story.order!)
+  const other = projects.filter(p => p.story.order === undefined)
 
   return (
-    <Section id="projects" index="01" label="Projects" title="Questions I kept coming back to">
+    <Section
+      id="projects"
+      index="01"
+      label="Projects"
+      title="Why I started"
+      intro="There’s always a question I want to answer or a reason I start a project. Sometimes what I find along the way is more interesting than what I was looking for."
+    >
       <div className="space-y-14">
         {featured.map(p => <CaseSummary key={p.title} project={p} thumbnail={p.thumbnail} />)}
         <details className="border-y border-border">
@@ -36,15 +42,16 @@ function CaseSummary({ project: p, thumbnail }: { project: Project; thumbnail?: 
   return (
     <article className="border-t border-border pt-5">
       <p className="text-sm font-medium text-primary">
-        {p.story ? p.title : p.tags.slice(0, 2).join(' · ')}
+        {p.title}
         {p.award && <span> · {p.award}</span>}
       </p>
       <h3 className="mt-2 max-w-2xl text-balance font-display text-2xl leading-tight sm:text-3xl">
-        {p.story?.title ?? p.title}
+        {p.story.title}
       </h3>
       <div className={cn('mt-5 grid gap-6', visual && 'md:grid-cols-2')}>
         <div className="max-w-2xl space-y-3 leading-relaxed">
-          <p>{p.story?.text ?? p.blurb}</p>
+          <p>{p.story.text}</p>
+          {p.story.reflection && <p>{p.story.reflection}</p>}
           {p.role && <p>{p.role}</p>}
           <ProjectLinks project={p} />
         </div>
