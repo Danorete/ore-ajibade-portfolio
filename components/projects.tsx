@@ -10,128 +10,82 @@ import { YouTubeClip } from './youtube-clip'
 export function Projects() {
   const piedmontThumb = getCardThumbnail()
 
+  const featured = projects.filter(p => p.story.order !== undefined).sort((a, b) => a.story.order! - b.story.order!)
+  const other = projects.filter(p => p.story.order === undefined)
+
   return (
     <Section
       id="projects"
-      index="02"
+      index="01"
       label="Projects"
-      title="Selected work"
-      intro="Case summaries with the outcome first. Placements and awards are marked."
+      title="Why I started"
+      intro="There’s always a question I want to answer or a reason I start a project. Sometimes what I find along the way is more interesting than what I was looking for."
     >
-      <ol className="space-y-16 md:space-y-20">
-        {projects.map((p, i) => (
-          <li key={p.title}>
-            <CaseSummary
-              project={p}
-              index={String(i + 1).padStart(2, '0')}
-              thumbnail={
-                p.title === 'The Piedmont Ledger' ? piedmontThumb : p.thumbnail
-              }
-            />
-          </li>
-        ))}
-      </ol>
+      <div className="space-y-14">
+        {featured.map(p => <CaseSummary key={p.title} project={p} thumbnail={p.thumbnail} />)}
+        <details className="border-y border-border">
+          <summary className="cursor-pointer py-5 font-display text-2xl">More projects ({other.length})</summary>
+          <div className="space-y-12 pb-8">
+            {other.map(p => (
+              <CaseSummary key={p.title} project={p}
+                thumbnail={p.title === 'The Piedmont Ledger' ? piedmontThumb : p.thumbnail} />
+            ))}
+          </div>
+        </details>
+      </div>
     </Section>
   )
 }
 
-function CaseSummary({
-  project: p,
-  index,
-  thumbnail,
-}: {
-  project: Project
-  index: string
-  thumbnail?: string | null
-}) {
-  // Placed or won: media runs full width above the text. Others sit beside it.
-  const featured = Boolean(p.award)
-  const hasMedia = Boolean(p.youtube || p.video || thumbnail)
-
+function CaseSummary({ project: p, thumbnail }: { project: Project; thumbnail?: string | null }) {
+  const visual = Boolean(p.youtube || p.video || thumbnail || p.shortPlays)
   return (
-    <article aria-labelledby={`project-${index}`} className="border-t border-foreground pt-5">
-      <header className="flex items-baseline justify-between gap-4">
-        <p className="eyebrow numeric">{index}</p>
-        {p.award && (
-          <p className="eyebrow !text-foreground">{p.award}</p>
-        )}
-      </header>
-
-      <h3
-        id={`project-${index}`}
-        className="mt-3 max-w-3xl font-display text-2xl font-medium leading-tight tracking-[-0.015em] sm:text-3xl"
-      >
+    <article className="border-t border-border pt-5">
+      <p className="text-sm font-medium text-primary">
         {p.title}
+        {p.award && <span> · {p.award}</span>}
+      </p>
+      <h3 className="mt-2 max-w-2xl text-balance font-display text-2xl leading-tight sm:text-3xl">
+        {p.story.title}
       </h3>
-
-      <div
-        className={cn(
-          'mt-6',
-          hasMedia && !featured && 'lg:grid lg:grid-cols-12 lg:gap-x-8',
-        )}
-      >
-        {hasMedia && (
-          <div className={cn(featured ? 'mb-8' : 'mb-8 lg:col-span-6 lg:mb-0')}>
-            <Media project={p} thumbnail={thumbnail} />
-          </div>
-        )}
-
-        <div className={cn(hasMedia && !featured && 'lg:col-span-6')}>
-          <p className="eyebrow mb-2">Summary</p>
-          <p className="max-w-2xl text-[0.95rem] leading-relaxed">{p.blurb}</p>
-
-          {p.highlights.length > 0 && (
-            <dl className="numeric mt-6 grid grid-cols-3 gap-x-4 border-t border-border pt-4">
-              {p.highlights.map((h) => (
-                <div key={h.label} className="flex flex-col">
-                  <dt className="order-2 mt-1 text-xs leading-snug text-muted-foreground">
-                    {h.label}
-                  </dt>
-                  <dd className="order-1 font-mono text-xl tracking-tight sm:text-2xl">
-                    {h.metric}
-                  </dd>
-                </div>
-              ))}
-            </dl>
-          )}
-
-          {(p.role || p.architecture || p.validated || p.measure) && (
-            <dl className="mt-5 space-y-3 border-t border-border pt-4 text-sm leading-relaxed">
-              {p.role && (
-                <div>
-                  <dt className="eyebrow mb-1">My role</dt>
-                  <dd>{p.role}</dd>
-                </div>
-              )}
-              {p.architecture && (
-                <div>
-                  <dt className="eyebrow mb-1">Architecture</dt>
-                  <dd>{p.architecture}</dd>
-                </div>
-              )}
-              {p.validated && (
-                <div>
-                  <dt className="eyebrow mb-1">Validated</dt>
-                  <dd>{p.validated}</dd>
-                </div>
-              )}
-              {p.measure && (
-                <div>
-                  <dt className="eyebrow mb-1">How it will be measured</dt>
-                  <dd>{p.measure}</dd>
-                </div>
-              )}
-            </dl>
-          )}
-
-          <p className="mt-5 font-mono text-xs leading-relaxed text-muted-foreground">
-            <span className="eyebrow mr-2">Stack</span>
-            {p.tags.join(', ')}
-          </p>
-
+      <div className={cn('mt-5 grid gap-6', visual && 'md:grid-cols-2')}>
+        <div className="max-w-2xl space-y-3 leading-relaxed">
+          <p>{p.story.text}</p>
+          {p.story.reflection && <p>{p.story.reflection}</p>}
+          {p.role && <p>{p.role}</p>}
           <ProjectLinks project={p} />
         </div>
+        {p.shortPlays ? (
+          <figure className="self-start bg-primary/5 p-5 text-sm">
+            <figcaption className="font-medium">My Spotify plays under 30 seconds</figcaption>
+            {p.shortPlays.map(({ period, share }) => (
+              <div key={period} className="mt-5">
+                <div className="mb-2 flex flex-wrap justify-between gap-1">
+                  <span>{period}</span><strong>{share}%</strong>
+                </div>
+                <div className="h-2 bg-border"><div className="h-full bg-primary" style={{ width: share + '%' }} /></div>
+              </div>
+            ))}
+            <p className="mt-5 text-xs leading-relaxed text-muted-foreground">
+              I used short plays as a proxy for skips across 87,748 plays. Times are Eastern.
+            </p>
+          </figure>
+        ) : visual && <Media project={p} thumbnail={thumbnail} />}
       </div>
+      <details className="mt-2 text-sm leading-relaxed">
+        <summary className="cursor-pointer py-2 font-medium">Tools and project details</summary>
+        <div className="max-w-2xl space-y-3 py-3">
+          <p className="text-muted-foreground">{p.tags.join(' · ')}</p>
+          {p.highlights.length > 0 && !p.shortPlays && (
+            <ul className="list-disc pl-5">
+              {p.highlights.map(h => <li key={h.label}>{h.metric} {h.label}</li>)}
+            </ul>
+          )}
+          {p.architecture && <p>{p.architecture}</p>}
+          {p.validated && <p>{p.validated}</p>}
+          {p.measure && <p>{p.measure}</p>}
+        </div>
+      </details>
     </article>
   )
 }

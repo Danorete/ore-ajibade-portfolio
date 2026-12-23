@@ -73,7 +73,7 @@ export function Resume() {
       compact
       index="06"
       label="Resume"
-      title="Read the full story"
+      title="My résumé"
       intro="The complete resume, in the page or as a PDF."
     >
       <div className="flex flex-wrap items-center gap-3">
@@ -166,7 +166,7 @@ function ResumeBody({ print = false }: { print?: boolean }) {
       <header className="border-b border-border pb-4">
         <h1 className="font-display text-3xl font-medium">{profile.name}</h1>
         <p className="mt-1 text-sm text-muted-foreground">
-          {profile.role} Developer · {profile.location}
+          {profile.role} · {profile.location}
         </p>
         <p className="mt-2 text-xs text-muted-foreground">
           {profile.email} · {profile.github} · {profile.linkedin}

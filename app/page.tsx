@@ -14,8 +14,8 @@ export default function Page() {
       <Navbar />
       <main id="main">
         <Hero />
-        <Experience />
         <Projects />
+        <Experience />
         <Skills />
         <Education />
         <Hobbies />

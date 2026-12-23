@@ -15,22 +15,22 @@ const playfair = Playfair_Display({
 })
 
 export const metadata: Metadata = {
-  title: 'Ore Ajibade — AI & Data Analytics Developer',
+  title: 'Ore Ajibade — Business & Data Analytics',
   description:
-    'Portfolio of Ore Ajibade, an AI & Data Analytics developer in Atlanta, GA. Graph RAG, Neo4j, data engineering, and intelligent AI systems. 1st Place Microsoft AI Hackathon Winner.',
+    'Portfolio of Ore Ajibade, a Georgia State business and data analytics student in Atlanta, GA. Customer segmentation, dashboards, AI evaluation and Excel reporting. 1st Place Team, Microsoft AI Agent-A-Thon.',
   keywords: [
     'Ore Ajibade',
-    'AI Developer',
+    'Business Analytics',
     'Data Analytics',
-    'Graph RAG',
-    'Neo4j',
-    'Data Engineering',
+    'Customer Segmentation',
+    'Dashboards',
+    'AI Evaluation',
     'Atlanta',
   ],
   openGraph: {
-    title: 'Ore Ajibade — AI & Data Analytics Developer',
+    title: 'Ore Ajibade — Business & Data Analytics',
     description:
-      'Bridging Data Analytics, Graph RAG & Intelligent AI Systems.',
+      'I’m Ore, a Georgia State CIS student in Atlanta. Explore my work on customer behavior, music listening and student networking.',
     type: 'website',
   },
 }

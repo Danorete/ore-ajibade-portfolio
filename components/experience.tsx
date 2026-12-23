@@ -5,10 +5,9 @@ export function Experience() {
   return (
     <Section
       id="experience"
-      index="01"
+      index="02"
       label="Experience"
-      title="Roles & leadership"
-      intro="Where I shipped data pipelines, AI systems, and measurable results."
+      title="Where I’ve worked"
     >
       <ol className="border-b border-border">
         {experiences.map((exp) => (
@@ -29,25 +28,15 @@ export function Experience() {
                 {exp.company}
               </p>
 
-              <ul className="mt-4 space-y-2.5">
-                {exp.points.map((p) => (
-                  <li
-                    key={p}
-                    className="relative pl-5 text-[0.95rem] leading-relaxed"
-                  >
-                    <span
-                      aria-hidden
-                      className="absolute left-0 top-[0.75em] h-px w-3 bg-muted-foreground"
-                    />
-                    {p}
-                  </li>
-                ))}
-              </ul>
-
-              <p className="mt-4 font-mono text-xs leading-relaxed text-muted-foreground">
-                <span className="eyebrow mr-2">Stack</span>
-                {exp.tags.join(', ')}
-              </p>
+              <p className="mt-3 max-w-xl leading-relaxed">{exp.reflection}</p>
+              {exp.points.length > 1 && (
+                <details className="mt-3 text-sm leading-relaxed">
+                  <summary className="cursor-pointer py-2 font-medium">Responsibilities and results</summary>
+                  <ul className="mt-2 list-disc space-y-2 pl-5">
+                    {exp.points.map(point => <li key={point}>{point}</li>)}
+                  </ul>
+                </details>
+              )}
             </div>
           </li>
         ))}
