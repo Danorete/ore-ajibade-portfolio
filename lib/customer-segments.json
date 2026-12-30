@@ -1,0 +1,197 @@
+{
+  "customers": 5837,
+  "net": 16382628.02,
+  "topShare": 0.766109026871502,
+  "segments": [
+    {
+      "name": "Champions",
+      "customers": 1282,
+      "spend": 11412907.67,
+      "customerShare": 0.21963337330820626,
+      "spendShare": 0.696646939432859,
+      "averageSpend": 8902.424079563183,
+      "averageOrders": 17.177847113884557,
+      "averageRecency": 19.34321372854914,
+      "again60": [
+        59,
+        67
+      ],
+      "again90": [
+        69,
+        80
+      ],
+      "kept90": 0.7009
+    },
+    {
+      "name": "Loyal Customers",
+      "customers": 1167,
+      "spend": 2504898.66,
+      "customerShare": 0.1999314716463937,
+      "spendShare": 0.15289968477230922,
+      "averageSpend": 2146.4427249357327,
+      "averageOrders": 5.992287917737789,
+      "averageRecency": 72.38560411311055,
+      "again60": [
+        30,
+        39
+      ],
+      "again90": [
+        39,
+        51
+      ],
+      "kept90": 0.3958
+    },
+    {
+      "name": "Can't Lose Them",
+      "customers": 219,
+      "spend": 868462.88,
+      "customerShare": 0.03751927359945177,
+      "spendShare": 0.0530112066842863,
+      "averageSpend": 3965.5839269406392,
+      "averageOrders": 9.155251141552512,
+      "averageRecency": 340.5890410958904,
+      "again60": [
+        17,
+        33
+      ],
+      "again90": [
+        21,
+        42
+      ],
+      "kept90": 0.4417
+    },
+    {
+      "name": "At Risk",
+      "customers": 423,
+      "spend": 539603.58,
+      "customerShare": 0.07246873393866712,
+      "spendShare": 0.03293754697605592,
+      "averageSpend": 1275.6585815602837,
+      "averageOrders": 3.685579196217494,
+      "averageRecency": 363.55082742316785,
+      "again60": [
+        16,
+        20
+      ],
+      "again90": [
+        19,
+        29
+      ],
+      "kept90": 0.6012
+    },
+    {
+      "name": "Hibernating",
+      "customers": 558,
+      "spend": 338460.84,
+      "customerShare": 0.09559705328079493,
+      "spendShare": 0.02065974028018003,
+      "averageSpend": 606.5606451612904,
+      "averageOrders": 2.120071684587814,
+      "averageRecency": 404.7956989247312,
+      "again60": [
+        10,
+        15
+      ],
+      "again90": [
+        15,
+        25
+      ],
+      "kept90": 0.6846
+    },
+    {
+      "name": "Lost",
+      "customers": 1132,
+      "spend": 252841.19,
+      "customerShare": 0.19393524070584203,
+      "spendShare": 0.015433493923644615,
+      "averageSpend": 223.35794169611307,
+      "averageOrders": 1.092756183745583,
+      "averageRecency": 474.57773851590105,
+      "again60": [
+        4,
+        9
+      ],
+      "again90": [
+        6,
+        13
+      ],
+      "kept90": 0.8643
+    },
+    {
+      "name": "Potential Loyalists",
+      "customers": 338,
+      "spend": 194279.84,
+      "customerShare": 0.05790645879732739,
+      "spendShare": 0.011858893442665129,
+      "averageSpend": 574.7924260355029,
+      "averageOrders": 2.3224852071005917,
+      "averageRecency": 26.423076923076923,
+      "again60": [
+        21,
+        35
+      ],
+      "again90": [
+        27,
+        47
+      ],
+      "kept90": 0.0634
+    },
+    {
+      "name": "Needs Attention",
+      "customers": 245,
+      "spend": 156996.5,
+      "customerShare": 0.041973616583861575,
+      "spendShare": 0.009583108388247467,
+      "averageSpend": 640.8020408163266,
+      "averageOrders": 2.3387755102040817,
+      "averageRecency": 109.66530612244898,
+      "again60": [
+        12,
+        22
+      ],
+      "again90": [
+        18,
+        32
+      ],
+      "kept90": 0.0354
+    },
+    {
+      "name": "New Customers",
+      "customers": 245,
+      "spend": 58028.8,
+      "customerShare": 0.041973616583861575,
+      "spendShare": 0.0035420934864148863,
+      "averageSpend": 236.8522448979592,
+      "averageOrders": 1.163265306122449,
+      "averageRecency": 28.1265306122449,
+      "again60": [
+        16,
+        33
+      ],
+      "again90": [
+        20,
+        45
+      ],
+      "kept90": 0.0468
+    },
+    {
+      "name": "About to Sleep",
+      "customers": 228,
+      "spend": 56148.06,
+      "customerShare": 0.039061161555593624,
+      "spendShare": 0.0034272926133373806,
+      "averageSpend": 246.26342105263157,
+      "averageOrders": 1.105263157894737,
+      "averageRecency": 106.42105263157895,
+      "again60": [
+        10,
+        14
+      ],
+      "again90": [
+        13,
+        21
+      ],
+      "kept90": 0.0191
+    }
+  ]
+}

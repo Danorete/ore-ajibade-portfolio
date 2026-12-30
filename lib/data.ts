@@ -162,6 +162,7 @@ export const projects: Project[] = [
     blurb:
       'Analyzed 5,837 customers by recency, frequency and spending. The top 20% account for 76.6% of £16.4 million in net revenue. My first segment rule labels 419 recent buyers at risk, so I replaced it.',
     tags: ['Python', 'pandas', 'Altair', 'Streamlit', 'Claude API'],
+    detailHref: '/projects/customer-segments',
     liveUrl: 'https://ore-rfm-dashboard.streamlit.app/',
     repoUrl: 'https://github.com/Danorete/AI-RFM-Dashboard',
     thumbnail: '/projects/rfm-dashboard/card.jpg',
