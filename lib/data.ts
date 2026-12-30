@@ -157,23 +157,23 @@ export const projects: Project[] = [
     story: {
       order: 2,
       title: 'Which customers should we try to win back?',
-      text: 'I grouped customers by how recently they’d bought something, how often they came back and how much they spent. Then I noticed 415 recent buyers in the “At Risk” group. Why would I send someone a “we miss you” offer if they just bought something? I reworked the rules and went from five groups to ten. I’d still have to test whether the offers actually bring people back.',
+      text: 'I grouped customers by how recently they’d bought something, how often they came back and how much they spent. Then I noticed more than 400 recent buyers in the “At Risk” group. Why would I send someone a “we miss you” offer if they just bought something? I reworked the rules and went from five groups to ten. I’d still have to test whether the offers actually bring people back.',
     },
     blurb:
-      'Analyzed 5,878 customers by recency, frequency and spending. The top 20% accounted for 77.2% of £17.4 million in purchases. Revised the segmentation after finding 415 recent buyers labeled at risk.',
+      'Analyzed 5,837 customers by recency, frequency and spending. The top 20% account for 76.6% of £16.4 million in net revenue. My first segment rule labels 419 recent buyers at risk, so I replaced it.',
     tags: ['Python', 'pandas', 'Altair', 'Streamlit', 'Claude API'],
     liveUrl: 'https://ore-rfm-dashboard.streamlit.app/',
     repoUrl: 'https://github.com/Danorete/AI-RFM-Dashboard',
     thumbnail: '/projects/rfm-dashboard/card.jpg',
     thumbnailAlt:
-      'Customer Segment AI Insights dashboard with an RFM segment table and a bar chart of customers per segment',
+      'Customer Segment AI Insights dashboard with a bar chart comparing each segment’s share of customers with its share of net revenue. Champions are 22.0% of customers and 69.7% of net revenue.',
     architecture:
-      'A pandas pipeline cleans 1,067,371 invoice line items to 779,425 purchase records and 5,878 customers, and a scoring script writes one results file. The Streamlit app only reads that file, so scoring stays independently testable, and the Claude summary sees segment counts only.',
+      'A pandas pipeline cleans 1,067,371 invoice line items to 796,870 usable records and 5,837 customers, and a scoring script writes one results file. The Streamlit app only reads that file, so scoring stays independently testable, and the Claude summary sees segment counts only.',
     validated:
-      'Segments sum to all 5,878 customers and £17,374,804.27 in revenue. Version 2 moved 3,033 customers (51.6%) into new groups after I found 415 recent buyers labeled At Risk; that is a relabeling, not a measured accuracy gain. The win back offers still need a 60 day holdout test before any lift is claimed.',
+      'Segments sum to all 5,837 customers and £16,382,628.02 in net revenue. In December 2026, a review I ran with an AI assistant found that cancelled orders were counted as revenue, so I corrected and republished the results. On the corrected data, version 2 gives 2,946 customers (50.5%) a different label than version 1; that is a relabeling, not a measured accuracy gain. In a check on past data, the segments lined up with later buying, but version 2 was not clearly better than version 1 at predicting it. The win back offers still need a 60 day holdout test before any lift is claimed.',
     highlights: [
-      { metric: '5,878', label: 'Customers Segmented' },
-      { metric: '77.2%', label: 'Revenue from Top 20%' },
+      { metric: '5,837', label: 'Customers Segmented' },
+      { metric: '76.6%', label: 'Net Revenue from Top 20%' },
       { metric: '1.07M', label: 'Invoice Line Items Cleaned' },
     ],
   },
