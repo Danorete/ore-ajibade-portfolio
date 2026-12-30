@@ -34,7 +34,10 @@ const kept = Object.fromEntries(
   readCsv('validation/stability.csv').map((r) => [r.Segment, Number(r.Kept)]),
 )
 const range = (name, column) => {
-  const values = backtest.filter((r) => r.Group === name).map((r) => Number(r[column]) * 100)
+  // The file stores rates to four decimals. Go back to whole customers so nothing is rounded twice.
+  const values = backtest
+    .filter((r) => r.Group === name)
+    .map((r) => (Math.round(Number(r[column]) * Number(r.Customers)) / Number(r.Customers)) * 100)
   assert.equal(values.length, 4, `Expected four past dates for ${name}`)
   return [Math.round(Math.min(...values)), Math.round(Math.max(...values))]
 }
